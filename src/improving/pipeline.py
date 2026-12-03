@@ -833,7 +833,9 @@ def run_experiment(config, *, resume=False, method=None, base_only=False):
                     calibration_identity = identity if reestimate else base_identity
                     if not reestimate and round_index > 1 and not calibration_path.exists():
                         raise ValueError('Fixed geometry requires the saved round-1 calibration; do not fit it on a later checkpoint')
-                    if fixed_cal.get('calibration_mode') == 'none' and method in {'random_soft', 'isotropic_soft'}:
+                    no_calibration = (fixed_cal.get('calibration_mode') == 'none'
+                                      and method in {'random_soft', 'isotropic_soft'})
+                    if no_calibration:
                         from .spectral import target_modules
                         covariances = {name: {'covariance': torch.eye(
                             model.get_submodule(name).out_features, dtype=torch.float64)}
@@ -862,21 +864,24 @@ def run_experiment(config, *, resume=False, method=None, base_only=False):
                                  _fixed_operators(covariances, method, fixed_cal, seed, fixed_operator_path,
                                                    calibration_path, require_existing=round_index > 1))
                     atomic_json(directory / 'calibration_provenance.json', {
-                        'mode': 'reestimated' if reestimate else 'fixed_round_1',
-                        'calibration_round': round_index if reestimate else 1,
-                        'calibration_model_identity': calibration_identity,
+                        'mode': 'none' if no_calibration else ('reestimated' if reestimate else 'fixed_round_1'),
+                        'calibration_round': None if no_calibration else (round_index if reestimate else 1),
+                        'calibration_model_identity': None if no_calibration else calibration_identity,
                         'student_model_identity': identity,
-                        'calibration_path': str(calibration_path.relative_to(root)),
-                        'calibration_sha256': file_sha(calibration_path),
+                        'calibration_path': None if no_calibration else str(calibration_path.relative_to(root)),
+                        'calibration_sha256': None if no_calibration else file_sha(calibration_path),
                         'tau': _tau_for_round(cal, round_index, entropy_ratio=entropy_ratio) if reestimate else float(cal.get('tau', 1)),
                         'tau_decay': cal.get('tau_decay'),
                         'tau_mode': cal.get('tau_mode'),
                         'spectral_entropy_ratio': entropy_ratio,
                         'method': method, 'seed': seed,
-                        'calibration_task_ids': [task['task_id'] for task in splits['calibration'][:int(fixed_cal.get('max_examples', 50))]],
-                        'reference_policy': 'same_fixed_training_reference_subset_every_round',
+                        'calibration_task_ids': [] if no_calibration else [
+                            task['task_id'] for task in splits['calibration'][:int(fixed_cal.get('max_examples', 50))]],
+                        'reference_policy': 'none_identity_covariance' if no_calibration else
+                                            'same_fixed_training_reference_subset_every_round',
                         'operator_sha256': _operator_fingerprints(operators),
-                        'operator_source': 'current_round_geometry' if reestimate else 'saved_round_1_matrices',
+                        'operator_source': 'identity_covariance_no_calibration' if no_calibration else
+                                           ('current_round_geometry' if reestimate else 'saved_round_1_matrices'),
                         'fixed_operator_path': None if reestimate else str(fixed_operator_path.relative_to(root)),
                         'intervention_lifetime': 'generation_only_restored_before_sft_and_native_evaluation',
                     })

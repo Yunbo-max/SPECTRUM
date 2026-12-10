@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-10",
+  "baseline_commit": "0b1b827c94ff958c7d71120e29df9477e77c0b66",
+  "purpose": "CPU software validation and independent historical 1.5B record reaggregation; not a current 7B benchmark recomputation",
+  "software_sha256": {
+    "scripts/eval_mbppplus_existing.py": "8df5d06c14fc305b56e15b4691d07483b34e31d0827ba433d47f9a208be247f6",
+    "scripts/analyze_evaluation_records.py": "bcf209eca9fbd07eba40624a843ac9b1252ae3349c5ac86d5077845c7d89c62c",
+    "src/improving/mbppplus_recovery.py": "56185e647b25520eee2ac7f3aabeb2a8340f81f9067b5c89a5476e2d0754a55f",
+    "src/improving/evaluation_diagnostics.py": "2b670a5e455e89567499f9b1cbb0729e3d59b423d81b02df5ab3f10ef3eae962",
+    "tests/test_mbppplus_recovery.py": "d1086ff185c88c1173aeb068eb52bfb66248eba42ac2f6e14a66f83ef49928c7",
+    "tests/test_evaluation_diagnostics.py": "2800981673e75f0a8988ac1ae12d5041145ae1ea1faa0a93613329e8aeb6cf5b"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "pyyaml": "6.0.3",
+    "pytest": "8.4.2",
+    "torch_installed": false,
+    "transformers_installed": false
+  },
+  "targeted_test_result": {
+    "passed": 130,
+    "failed": 0,
+    "errors": 0,
+    "elapsed_seconds": 2.31,
+    "command": "python -m pytest -q tests/test_mbppplus_recovery.py tests/test_evaluation_diagnostics.py tests/test_metrics.py tests/test_verification.py tests/test_verification_diagnostics.py tests/test_data.py",
+    "new_recovery_cases": 21,
+    "new_diagnostics_cases": 18
+  },
+  "full_suite_result": {
+    "command": "python -m pytest -q",
+    "status": "blocked_during_collection",
+    "exit_code": 2,
+    "error_count": 23,
+    "cause": "ModuleNotFoundError: No module named 'torch'",
+    "same_preexisting_collection_errors": true,
+    "modules": [
+      "tests/test_calibration.py",
+      "tests/test_continual_gains.py",
+      "tests/test_final_core.py",
+      "tests/test_formal_reporting.py",
+      "tests/test_formal_study.py",
+      "tests/test_formal_transfer.py",
+      "tests/test_full_completion_targets.py",
+      "tests/test_gain_pipeline.py",
+      "tests/test_generation.py",
+      "tests/test_geometry.py",
+      "tests/test_geometry_analysis.py",
+      "tests/test_geometry_extraction.py",
+      "tests/test_geometry_study.py",
+      "tests/test_learned_gains.py",
+      "tests/test_modeling.py",
+      "tests/test_multidomain_modeling.py",
+      "tests/test_pipeline.py",
+      "tests/test_spd_domains.py",
+      "tests/test_spd_safety.py",
+      "tests/test_spd_upstream.py",
+      "tests/test_spectral.py",
+      "tests/test_tenround_selection.py",
+      "tests/test_training.py"
+    ]
+  },
+  "historical_real_data": {
+    "source": {
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "model_revision": "2e1fd397ee46e1388853d2af2c993145b0f1098a",
+      "dataset": "EvalPlus MBPP+ (378 tasks)",
+      "sample_count": 378,
+      "samples_per_task": 1,
+      "sampling": "author Qwen greedy; temperature 0",
+      "evaluator_commit_short": "899b2b3",
+      "source_repository": "Yunbo-max/SPECTRUM",
+      "source_branch": "research/round2-harness-20261017",
+      "source_commit": "d041bf0a6d858654fef8d205902f09f5ea4418db",
+      "source_directory": "research/round2-harness-20261017/upstream-evaluation-20261018",
+      "purpose": "Historical independent real-data regression for base AND plus; NEVER combine with current 7B results or claim to have recomputed the 7B runs.",
+      "source_files": [
+        {
+          "path": "raw-eval_results.json",
+          "git_blob_sha": "06b455eec1601f07330b8c8c259d100b501ab90e",
+          "bytes": 202343,
+          "sha256": "fa23fb2974af16cec05920ebb5dbf6b5843d4b1fe3f141741ed2ae5bb08fe0bf",
+          "observed_git_blob_sha": "06b455eec1601f07330b8c8c259d100b501ab90e",
+          "git_blob_exact_match": true
+        },
+        {
+          "path": "generation-engine-raw.jsonl",
+          "git_blob_sha": "f7840b8992b31d3397de135ecb0d514cd2f81ff6",
+          "bytes": 726677,
+          "sha256": "1027361e1afde84eb7c5ae4f86c757c55e0068c984993fd010fddb37aad28c3c",
+          "observed_git_blob_sha": "f7840b8992b31d3397de135ecb0d514cd2f81ff6",
+          "git_blob_exact_match": true
+        },
+        {
+          "path": "analyze_results.py",
+          "git_blob_sha": "b40776ad98a124ff5d5869d8be7196e9127ecb2a",
+          "bytes": 5437,
+          "sha256": "1e6d68a5fdf83ffdc32f9b95b26f1aa7208a5da90d385b34814b987de3c61b47",
+          "observed_git_blob_sha": "b40776ad98a124ff5d5869d8be7196e9127ecb2a",
+          "git_blob_exact_match": true
+        },
+        {
+          "path": "per-task-analysis.json",
+          "git_blob_sha": "9c9222facc86b5577ecb798b92042d8c71dec30c",
+          "bytes": 189879,
+          "sha256": "bccd1327b438c2681a79b8e803e0370a9c41f505d5560b9f25693c620487478e",
+          "observed_git_blob_sha": "9c9222facc86b5577ecb798b92042d8c71dec30c",
+          "git_blob_exact_match": true
+        },
+        {
+          "path": "analysis.json",
+          "git_blob_sha": "d264f5e113e02c6fe0c0425a8a0996ad433cbbe3",
+          "bytes": 2173,
+          "sha256": "57a4579f297b89e260590588cacfafcf89c4caf1c5c50f36aef7ef36d84cc216",
+          "observed_git_blob_sha": "d264f5e113e02c6fe0c0425a8a0996ad433cbbe3",
+          "git_blob_exact_match": true
+        },
+        {
+          "path": "generate-command.json",
+          "git_blob_sha": "d5046daeeb9d4f672d9bb8385bfd2a54a6f764aa",
+          "bytes": 708,
+          "sha256": "e1f3c547a114f7bcf2694036eccd067b0341677cce9eee0e102b46a4c9ebe8e0",
+          "observed_git_blob_sha": "d5046daeeb9d4f672d9bb8385bfd2a54a6f764aa",
+          "git_blob_exact_match": true
+        },
+        {
+          "path": "generation-profile.json",
+          "git_blob_sha": "d9298e7cd3c8461862309a1c47109195996add37",
+          "bytes": 422,
+          "sha256": "24610536d446b88da5aeba2b2d080b74b923b278f2b1caf27a39108de9bb8e1a",
+          "observed_git_blob_sha": "d9298e7cd3c8461862309a1c47109195996add37",
+          "git_blob_exact_match": true
+        }
+      ]
+    },
+    "identity_status": "ordered_solution_checked_without_manifest",
+    "identity_note": "Each task has exactly one sample. Original engine output was aligned to the saved task analysis by exact extracted-source SHA and checked against official solution text and original token IDs. No retrospective manifest is treated as an original export receipt.",
+    "source_evaluator_commit_from_archived_receipt": "899b2b3",
+    "importer_source_evaluator_version": null,
+    "independent_check": {
+      "purpose": "historical_1p5b_real_data_pipeline_validation_only",
+      "expected": {
+        "samples": 378,
+        "base_count": 267,
+        "extra_count": 233,
+        "full_count": 230,
+        "total_tokens": 34730,
+        "correct_tokens": 16199,
+        "incorrect_tokens": 18531,
+        "correct_mean_tokens": 70.4304347826087,
+        "incorrect_mean_tokens": 125.20945945945945,
+        "finish_reason_length_count": 2
+      },
+      "checks_passed": true
+    },
+    "same_run_survival": {
+      "base_pass_count": 267,
+      "base_and_extra_pass_count": 230,
+      "value": 0.8614232209737828
+    },
+    "aggregate_diagnostics": {
+      "sample_count": 378,
+      "task_count": 378,
+      "correctness": {
+        "correct_count": 230,
+        "incorrect_count": 148,
+        "unknown_count": 0,
+        "known_fraction": 1.0
+      },
+      "lengths": {
+        "all": {
+          "sample_count": 378,
+          "known_token_count": 378,
+          "missing_token_count": 0,
+          "known_token_fraction": 1.0,
+          "total_known_tokens": 34730,
+          "mean": 91.87830687830687,
+          "median": 77.0,
+          "p90": 138.20000000000005,
+          "p95": 170.5999999999999
+        },
+        "correct": {
+          "sample_count": 230,
+          "known_token_count": 230,
+          "missing_token_count": 0,
+          "known_token_fraction": 1.0,
+          "total_known_tokens": 16199,
+          "mean": 70.4304347826087,
+          "median": 66.0,
+          "p90": 120.0,
+          "p95": 137.0
+        },
+        "incorrect": {
+          "sample_count": 148,
+          "known_token_count": 148,
+          "missing_token_count": 0,
+          "known_token_fraction": 1.0,
+          "total_known_tokens": 18531,
+          "mean": 125.20945945945945,
+          "median": 97.0,
+          "p90": 175.3,
+          "p95": 211.25000000000003
+        },
+        "unknown": {
+          "sample_count": 0,
+          "known_token_count": 0,
+          "missing_token_count": 0,
+          "known_token_fraction": null,
+          "total_known_tokens": 0,
+          "mean": null,
+          "median": null,
+          "p90": null,
+          "p95": null
+        }
+      },
+      "token_sources": {
+        "generation_tokens": 378
+      },
+      "token_efficiency": {
+        "denominator_all_generated_tokens": 34730,
+        "token_budget_complete": true,
+        "correctness_complete": true,
+        "unavailable_reasons": [],
+        "correct_per_million_generated_tokens": 6622.516556291391,
+        "ast_structures_per_million_generated_tokens": 6622.516556291391,
+        "cfg_structures_per_million_generated_tokens": 6622.516556291391,
+        "exact_structures_per_million_generated_tokens": 6622.516556291391
+      },
+      "structure": {
+        "ast": {
+          "within_task_unique_count_sum": 230,
+          "observed_known_correct_unique_count_sum": 230,
+          "labeled_correct_count": 230,
+          "unlabeled_correct_count": 0,
+          "complete": true
+        },
+        "cfg": {
+          "within_task_unique_count_sum": 230,
+          "observed_known_correct_unique_count_sum": 230,
+          "labeled_correct_count": 230,
+          "unlabeled_correct_count": 0,
+          "complete": true
+        },
+        "exact": {
+          "within_task_unique_count_sum": 230,
+          "observed_known_correct_unique_count_sum": 230,
+          "labeled_correct_count": 230,
+          "unlabeled_correct_count": 0,
+          "complete": true
+        }
+      },
+      "failure_breakdown": {
+        "counts": {
+          "compile_error": 0,
+          "runtime_error": 0,
+          "assertion_or_test_failure": 0,
+          "timeout": 0,
+          "empty": 0,
+          "unclassified_failure": 148,
+          "unknown_correctness": 0
+        },
+        "rates_all_samples": {
+          "compile_error": 0.0,
+          "runtime_error": 0.0,
+          "assertion_or_test_failure": 0.0,
+          "timeout": 0.0,
+          "empty": 0.0,
+          "unclassified_failure": 0.3915343915343915,
+          "unknown_correctness": 0.0
+        },
+        "classified_failure_count": 0,
+        "classified_fraction_of_incorrect": 0.0,
+        "exception_type_counts": {},
+        "phase_counts": {}
+      },
+      "truncation": {
+        "finish_reason_known_count": 378,
+        "finish_reason_known_fraction": 1.0,
+        "finish_reason_length_count": 2,
+        "finish_reason_length_rate_all_samples": 0.005291005291005291,
+        "finish_reason_length_rate_known_reasons": 0.005291005291005291,
+        "configured_max_new_tokens": null,
+        "at_token_cap_count": null,
+        "at_token_cap_rate_all_samples": null,
+        "at_token_cap_rate_known_tokens": null,
+        "above_configured_token_cap_count": null
+      }
+    },
+    "artifact_sha256": {
+      "aligned_original_records.jsonl": {
+        "bytes": 405527,
+        "sha256": "e8ff7d4ffa51d8492da994872462bd6a40e2f3205fc11b324feea79dfaf0a262"
+      },
+      "raw-eval_results.json": {
+        "bytes": 202343,
+        "sha256": "fa23fb2974af16cec05920ebb5dbf6b5843d4b1fe3f141741ed2ae5bb08fe0bf"
+      },
+      "task_ids_378.json": {
+        "bytes": 5235,
+        "sha256": "6f24e72cca9592adcb73a9639f54c2ef5c6d61133b828c35f3f498810bf83f04"
+      },
+      "recomputed_20261210/mbppplus_verified.jsonl": {
+        "bytes": 886384,
+        "sha256": "302979fdc64c53a6f0e68a05d17ba5d73b4e356e0bf14d2f468c38f5a96861d3"
+      },
+      "recomputed_20261210/mbppplus_metrics.json": {
+        "bytes": 1788314,
+        "sha256": "26d639164734adba6bf4fe40fe6725ab5bfd1bda2fa93a2425501eef757c3769"
+      },
+      "recomputed_20261210/mbppbase_metrics.json": {
+        "bytes": 1791531,
+        "sha256": "35d6819b7dbe22b010457f16e87274e2ab2c32e8acae0045dd990207799ec715"
+      },
+      "recomputed_20261210/recovery_summary.json": {
+        "bytes": 75097,
+        "sha256": "8cc36965607e2dfd4bf9fc9e1ca62e241298364d8c1f719bbd3fad1d989e6b05"
+      },
+      "diagnostics_20261210/evaluation_diagnostics.json": {
+        "bytes": 1495031,
+        "sha256": "50c061d27853b1e83cf0df778e521635917454584c3c9f51b587484ec2201adb"
+      },
+      "diagnostics_20261210/per_task_diagnostics.csv": {
+        "bytes": 110558,
+        "sha256": "8e55047622c7791fe6a9808a19364675cc77a06c2c865e69d98f0ebf01ca6761"
+      }
+    }
+  },
+  "current_7b_status": "raw_records_not_recovered; correction and new sample diagnostics remain pending",
+  "execution_scope": {
+    "model_generation": false,
+    "gpu_jobs": false,
+    "reexecution_of_recovered_model_programs": false,
+    "fixture_tests": true,
+    "offline_aggregation": true
+  }
+}

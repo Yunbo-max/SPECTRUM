@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""CPU-only MBPP+ re-evaluation of existing generated completions.
+"""Repair/re-evaluate MBPP+ without regenerating any completions.
 
-Reuses the 64 generated samples per task from an existing evaluation.jsonl,
-runs the EvalPlus MBPP+ tests locally (no GPU), and recomputes pass@k plus
-the exact-program AST metrics (C64 coverage and budget-4 D4-style counts)
-on the MBPP+-correct subset with the project's own metrics module.
+Normal --records mode runs the local CPU EvalPlus harness. Add --eval-results
+for offline import of an existing official 0.3.1 result file, or instead use
+--verified-records to repair historical Boolean flags (join remains unverified).
+Offline modes do not import EvalPlus or execute generated programs. Every mode
+requires a fresh output directory and keeps the input task/sample universe.
+
+Defaults: 64 samples per evaluated task, correct-count budget 16 (changed from
+the old script's 4 to match the 7B analysis; 4/8/16/32/64 are also reported).
+Without an original --manifest, offline import assumes within-task export order
+and checks every program text. Identical programs cannot prove that order.
 """
 from __future__ import annotations
 
@@ -19,116 +25,121 @@ sys.path.insert(0, str(REPO / "src"))
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--records", required=True, help="existing evaluation.jsonl with 64 samples/task")
-    parser.add_argument("--outdir", required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--records", help="original evaluation.jsonl in within-task export order")
+    source.add_argument("--verified-records", help="legacy rows with strict mbppplus_base_pass and mbppplus_plus_pass booleans")
+    parser.add_argument("--eval-results", help="existing official EvalPlus 0.3.1 JSON; import offline")
+    parser.add_argument("--manifest", help="original evaluated-sample export manifest (excluding padding)")
+    parser.add_argument("--task-ids", help="JSON task-ID list (or {task_ids: [...]}) fixing the evaluated task universe")
+    parser.add_argument("--official-task-ids", help="JSON official task universe; required offline to exclude outside tasks or known empty padding")
+    parser.add_argument("--expected-samples", type=int, default=64)
+    parser.add_argument("--correct-budget", type=int, default=16)
+    parser.add_argument("--bootstrap-samples", type=int, default=2000)
+    parser.add_argument("--outdir", required=True, help="new directory; existing directories are never reused")
     parser.add_argument("--parallel", type=int, default=12)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+    if args.verified_records and (args.eval_results or args.manifest):
+        parser.error("--verified-records cannot be combined with --eval-results or --manifest")
+    if args.manifest and not args.eval_results:
+        parser.error("--manifest requires --eval-results; fresh evaluation creates its own manifest")
+    if args.expected_samples < 1 or args.correct_budget < 1 or args.bootstrap_samples < 1 or args.parallel < 1:
+        parser.error("sample count, correct budget, bootstrap count and parallelism must be positive")
 
-    from improving.data import read_jsonl
-    from improving.metrics import summarize_records
+    from improving.data import read_jsonl, write_jsonl
+    from improving.mbppplus_recovery import (file_identity, import_official_results, load_task_ids,
+        repair_legacy_flags, select_records, summarize_recovery)
     from improving.utils import atomic_json
 
-    records = read_jsonl(Path(args.records))
-    if not records:
-        raise SystemExit(f"no records in {args.records}")
-    per_task = {}
-    for r in records:
-        per_task.setdefault(r["task_id"], []).append(r)
-    counts = {t: len(v) for t, v in per_task.items()}
-    print(f"records: {len(records)} samples, {len(per_task)} tasks, samples/task = {set(counts.values())}", flush=True)
-
-    # MBPP+ v0.2.0 covers a 378-task subset of the 500-task MBPP; evaluate only
-    # tasks present in the official plus dataset and report that universe size.
-    from evalplus.data import get_mbpp_plus
-    mbppplus_tasks = set(get_mbpp_plus().keys())
-    records = [r for r in records if r["task_id"] in mbppplus_tasks]
-    if not records:
-        raise SystemExit("no records fall inside the MBPP+ task universe")
-    print(f"records inside MBPP+ universe: {len(records)}", flush=True)
-
-    # Export to evalplus samples format (task_id + extracted solution code).
     outdir = Path(args.outdir)
-    outdir.mkdir(parents=True, exist_ok=True)
-    samples_path = outdir / "mbppplus_samples.jsonl"
-    from improving.verification import _solution_code
-    lines = []
-    for r in records:
-        code = _solution_code({"entry_point": r.get("entry_point", "solution"), "completion_mode": "completion"}, r.get("completion", ""), code_extraction="first_fence")
-        lines.append(json.dumps({"task_id": r["task_id"], "solution": code}))
-    # The official harness asserts samples cover the FULL MBPP+ universe; pad
-    # missing tasks with an empty solution (fails, then discarded). Real metric
-    # universe = the 224-task intersection, stated explicitly in the report.
-    missing = sorted(mbppplus_tasks - {r["task_id"] for r in records})
-    lines += [json.dumps({"task_id": tid, "solution": ""}) for tid in missing]
-    samples_path.write_text("\n".join(lines) + "\n")
-    print(f"samples exported: {samples_path} (padded {len(missing)} empty for full-universe assert)", flush=True)
-
-    # Run the official MBPP+ harness locally (CPU subprocess execution).
-    os_marker = outdir / "samples_eval_results.json"
-    from evalplus.evaluate import evaluate
-    evaluate(dataset="mbpp", samples=str(samples_path), parallel=args.parallel,
-             i_just_wanna_run=True, min_time_limit=1.0)
-    # evalplus writes the results next to the samples file with the fixed name.
-    results_path = samples_path.with_name(samples_path.name.replace(".jsonl", "_eval_results.json"))
-    if not results_path.is_file():
-        results_path = outdir / "samples_eval_results.json"
-    if not results_path.is_file():
-        raise SystemExit("evalplus did not produce samples_eval_results.json")
-    results = json.loads(results_path.read_text())
-    if isinstance(results, dict):
-        results = results.get("eval", [])
-    if isinstance(results, dict):
-        # evalplus 0.3.1: {"eval": {task_id: [rows]}} — flatten per-task lists.
-        rows = []
-        for lst in results.values():
-            rows.extend(lst)
-        results = rows
-    print(f"results loaded: {len(results)} rows", flush=True)
-
-    # Map back by (task_id, solution) and mark MBPP+-correct (plus tests pass).
-    verdict = {}
-    for row in results:
-        key = (row["task_id"], row.get("solution", ""))
-        verdict[key] = row
-    verified = []
-    mapped = 0
-    for r in records:
-        code = _solution_code({"entry_point": r.get("entry_point", "solution"), "completion_mode": "completion"}, r.get("completion", ""), code_extraction="first_fence")
-        row = verdict.get((r["task_id"], code))
-        if row is None:
-            continue
-        mapped += 1
-        plus_ok = row.get("plus_status") == "pass"
-        base_ok = row.get("base_status") == "pass"
-        verified.append({**r, "code": code, "correct": bool(plus_ok), "status": "passed" if plus_ok else "failed",
-                         "mbppplus_base_pass": bool(base_ok), "mbppplus_plus_pass": bool(plus_ok),
-                         "evaluation_backend": "local", "evaluation_protocol": "mbppplus-v0.2.0-local"})
-    print(f"mapped results: {mapped}/{len(records)}", flush=True)
-    from improving.data import write_jsonl
+    if outdir.exists():
+        raise FileExistsError(f"output directory already exists; choose a fresh directory: {outdir}")
+    records_path = Path(args.records or args.verified_records)
+    records = read_jsonl(records_path)
+    task_ids = load_task_ids(args.task_ids) if args.task_ids else None
+    official_ids = load_task_ids(args.official_task_ids) if args.official_task_ids else None
+    manifest_path = args.manifest
+    results_path = args.eval_results
+    fresh = not args.verified_records and not args.eval_results
+    source_evaluator_version = None
+    source_version_evidence = None
+    if fresh:
+        from evalplus.data import get_mbpp_plus
+        from importlib.metadata import PackageNotFoundError, version
+        official = get_mbpp_plus()
+        try:
+            source_evaluator_version = version("evalplus")
+            source_version_evidence = "installed_package_metadata_during_fresh_evaluation"
+        except PackageNotFoundError:
+            pass
+        if official_ids is not None and official_ids != set(official):
+            raise ValueError("supplied official task universe differs from the installed EvalPlus dataset")
+        official_ids = set(official)
+    selected, expected, scope = select_records(records, expected_samples=args.expected_samples,
+        task_ids=task_ids, official_task_ids=official_ids)
+    if fresh:
+        from improving.verification import export_evalplus
+        outdir.mkdir(parents=True, exist_ok=False)
+        tasks = [{"task_id": task, "prompt": official[task].get("prompt") or task,
+                  "source": "evalplus/mbpp", "split": "test", "completion_mode": "completion",
+                  "entry_point": official[task].get("entry_point", "solution")}
+                 for task in expected]
+        selected_samples = outdir / "mbppplus_selected_samples.jsonl"
+        manifest_path = export_evalplus(tasks, selected, selected_samples, code_extraction="first_fence")
+        padded_ids = sorted(official_ids - set(expected))
+        padding = [{"task_id": task, "solution": ""} for task in padded_ids]
+        write_jsonl(outdir / "mbppplus_padding.jsonl", [
+            {**row, "sample_id": 0, "membership": "official_coverage_padding_excluded_from_metrics"}
+            for row in padding])
+        samples_path = outdir / "mbppplus_samples.jsonl"
+        write_jsonl(samples_path, [*read_jsonl(selected_samples), *padding])
+        scope["official_universe_status"] = "loaded_from_evalplus.data.get_mbpp_plus"
+        # EvalPlus asserts full official membership. Empty padding is separate
+        # from the selected-sample manifest and can never enter our metrics.
+        from evalplus.evaluate import evaluate
+        evaluate(dataset="mbpp", samples=str(samples_path), parallel=args.parallel,
+                 i_just_wanna_run=True, min_time_limit=1.0)
+        results_path = samples_path.with_name(samples_path.name.replace(".jsonl", "_eval_results.json"))
+        if not results_path.is_file():
+            results_path = outdir / "samples_eval_results.json"
+        if not results_path.is_file():
+            raise FileNotFoundError("EvalPlus did not produce an official result JSON")
+    if args.verified_records:
+        verified, identity = repair_legacy_flags(selected)
+        mode = "legacy_boolean_repair"
+    else:
+        verified, identity = import_official_results(selected, results_path,
+            manifest_path=manifest_path, official_task_ids=official_ids)
+        mode = "fresh_evalplus" if fresh else "offline_official_results"
+    versions = {"result_format": None if args.verified_records else "evalplus-0.3.1-compatible",
+                "source_evaluator_version": source_evaluator_version,
+                "source_evaluator_version_evidence": source_version_evidence}
+    for row in verified:
+        row["evaluation_provenance"] = {**row["evaluation_provenance"], **versions}
+    plus, base, recovery = summarize_recovery(verified, expected, correct_budget=args.correct_budget,
+        bootstrap_samples=args.bootstrap_samples, seed=args.seed)
+    scope.update({key: value for key, value in identity.items() if key.startswith(("raw_result_", "padded_result_"))})
+    sources = {"records": file_identity(records_path)}
+    for name, path in (("eval_results", results_path), ("manifest", manifest_path),
+                       ("task_ids", args.task_ids), ("official_task_ids", args.official_task_ids)):
+        if path:
+            sources[name] = file_identity(path)
+    summary = {"schema_version": 1, "mode": mode, "scope": scope, "sources": sources,
+               "identity_status": identity["identity_status"], "identity_limitations": identity["identity_limitations"],
+               "dataset_hash": identity["dataset_hash"], **versions,
+               "result_format_note": "The importer protocol names its accepted result format, not the original evaluator release. Offline source version is unknown without an independent execution receipt.",
+               **recovery}
+    if not fresh:
+        outdir.mkdir(parents=True, exist_ok=False)
     write_jsonl(outdir / "mbppplus_verified.jsonl", verified)
-
-    evaluated_tasks = sorted({v["task_id"] for v in verified})
-    expected = {t: 64 for t in evaluated_tasks}
-    summary = summarize_records(verified, ks=[1, 4, 8, 16, 32, 64], correct_budget=4,
-                                correct_budgets=[4, 8, 16, 32, 64],
-                                bootstrap_samples=2000, seed=args.seed,
-                                expected_samples=expected)
-    atomic_json(outdir / "mbppplus_metrics.json", summary)
-    agg = summary["aggregate"]
-    pk = agg.get("pass_at_k", {})
-    ex = agg.get("exact_program", {})
-    print(json.dumps({
-        "tasks": len(evaluated_tasks),
-        "samples": len(verified),
-        "pass@64": pk.get("64", {}).get("mean"),
-        "pass@32": pk.get("32", {}).get("mean"),
-        "pass@1": pk.get("1", {}).get("mean"),
-        "C64_coverage": ex.get("coverage_at_k"),
-        "D4_correct_matched_coverage": ex.get("correct_matched_coverage"),
-        "unique_fraction": ex.get("unique_fraction"),
-        "effective_label_count": ex.get("effective_label_count"),
-    }, indent=2))
+    atomic_json(outdir / "mbppplus_metrics.json", plus)
+    atomic_json(outdir / "mbppbase_metrics.json", base)
+    atomic_json(outdir / "recovery_summary.json", summary)
+    print(json.dumps({"mode": mode, "tasks": len(expected), "samples": len(verified),
+        "base_pass@1": base["aggregate"]["pass_at_k"]["1"]["mean"],
+        "base_and_extra_pass@1": plus["aggregate"]["pass_at_k"]["1"]["mean"],
+        "survival": recovery["survival"]["value"], "identity_status": identity["identity_status"],
+        "outdir": str(outdir)}, indent=2, allow_nan=False))
     return 0
 
 

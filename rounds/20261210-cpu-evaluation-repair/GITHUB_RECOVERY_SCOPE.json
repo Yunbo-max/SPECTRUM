@@ -1,0 +1,1983 @@
+{
+  "checked_on": "2026-12-10",
+  "repository": "Yunbo-max/SPECTRUM",
+  "pinned_main": "0b1b827c94ff958c7d71120e29df9477e77c0b66",
+  "since": "2026-10-01",
+  "branch_heads_before_repair": {
+    "main": "0b1b827c94ff958c7d71120e29df9477e77c0b66",
+    "research/iclr2027-paper-learned-ablation-20261107": "8869097ea3d03852a9c9013e09cf60b01e8c68eb",
+    "research/iclr2027-rebuttal-cases-20261107": "d033641eee45236477f05cd587bb992ad1a899df",
+    "research/iclr2027-reviewer-cases-20261107": "6f4d2a050ce6ea66e6d35f1077c94464558f73b7",
+    "research/iclr-rebuttal-stability-20261103": "f7c4a17c6058330fbbe60dd281b030ac4717f69a",
+    "research/learned-multimodel-multidomain-20261102": "3346e2aa6a39ea22d1c063bc2bcda2986f630a5f",
+    "research/pi-selfteacher-spectral-20261103": "388caeb5fdd0bac484516c6cd77ec487bc437e25",
+    "research/round2-harness-20261017": "d041bf0a6d858654fef8d205902f09f5ea4418db",
+    "research/spectrum-audit-20261107": "e6f1099c98c9278f2aa0d41d8b2c90bcb0a14588",
+    "research/spectrum-transfer-gap-20261103": "118d39c31d0181d858110ac3eda9b4297015d667"
+  },
+  "unique_commit_snapshots": 285,
+  "main_snapshots": 143,
+  "additional_branch_snapshots": 142,
+  "truncated_trees": 0,
+  "tree_fetch_errors": 0,
+  "current_7b_raw_records_recovered": false,
+  "scope_limit": "Reachable history since 2026-10-01 at the ten recorded branch heads, supported GitHub release/artifact endpoints and referenced archives. Does not inspect uncommitted server files, deleted unreachable refs, or every file inside the September private backup.",
+  "commits": [
+    {
+      "sha": "0b1b827c94ff958c7d71120e29df9477e77c0b66",
+      "tree_sha": "479520b37103eaf78b9d8afd113955999ee6a5ca",
+      "date": "2026-12-04T17:19:04Z",
+      "entries": 774
+    },
+    {
+      "sha": "c545302eec292bbf14cebd98dc463dc1fa323176",
+      "tree_sha": "f2f417252bc3968517fc436ae1abc0c4c99e9297",
+      "date": "2026-12-03T20:42:19Z",
+      "entries": 768
+    },
+    {
+      "sha": "c7d3a1ff7ef4c054b983c558f6e981871eabf445",
+      "tree_sha": "a6d67baafeb76f5f587d54a7bea7ff3af4e09261",
+      "date": "2026-12-02T21:17:43Z",
+      "entries": 768
+    },
+    {
+      "sha": "e6f1099c98c9278f2aa0d41d8b2c90bcb0a14588",
+      "tree_sha": "22c76927ce194aa84fb18724131b60856b8b643f",
+      "date": "2026-11-18T17:02:05Z",
+      "entries": 767
+    },
+    {
+      "sha": "a26c1dd8bad104637c11a611d8a2ddbd5e38ec9b",
+      "tree_sha": "24c6281241588ba5d4556e81a8bdcbe0e4e95556",
+      "date": "2026-11-18T16:16:58Z",
+      "entries": 767
+    },
+    {
+      "sha": "6afded4b56ee4e3ea6dce43d30718448969771af",
+      "tree_sha": "4fea2c0667261a191608613b7ae706a7f628a948",
+      "date": "2026-11-18T16:16:40Z",
+      "entries": 660
+    },
+    {
+      "sha": "2853e186cd6e432ab64bc94d9b4e8de841cca17e",
+      "tree_sha": "dd94949003168a5667c88332af99181b7984ed20",
+      "date": "2026-11-16T10:45:44Z",
+      "entries": 660
+    },
+    {
+      "sha": "1871f2ec7f78307b59b8e7d156613d7e6010d261",
+      "tree_sha": "9953afd47fdfe7ef7dd581efaa666df3de6e2d58",
+      "date": "2026-11-16T01:12:30Z",
+      "entries": 642
+    },
+    {
+      "sha": "56e5068f7c8410dd745e01533d507d175ee4e932",
+      "tree_sha": "5421b88a1d834e293bd5f424c6874096171e3182",
+      "date": "2026-11-15T18:32:58Z",
+      "entries": 642
+    },
+    {
+      "sha": "45a8b3a4627f69d2e3ee1bf2c921d8f879c4fe00",
+      "tree_sha": "e6247e0eab1bd96d8196b886875e62e214a99b7b",
+      "date": "2026-11-15T17:35:53Z",
+      "entries": 641
+    },
+    {
+      "sha": "2d74bb94e28b150dca3229fcdcfdc9df17a244fe",
+      "tree_sha": "ec467b426a211e321941632be1a7595dc4f10729",
+      "date": "2026-11-15T17:30:11Z",
+      "entries": 640
+    },
+    {
+      "sha": "436046c262513e8a1170a869050f8b30931f814e",
+      "tree_sha": "991311b2f2bbdad3421bb1c1379671d3e90065bc",
+      "date": "2026-11-15T17:17:43Z",
+      "entries": 640
+    },
+    {
+      "sha": "f902d4728323f6484fb1c9da1c1e731febd92d75",
+      "tree_sha": "339cda2e1951e3547457a9a8e5d9e0e89c97df24",
+      "date": "2026-11-15T17:16:40Z",
+      "entries": 639
+    },
+    {
+      "sha": "0be10da19b2b991c85e9ddbff50bf157b3e7a2bd",
+      "tree_sha": "26a11d243c85c0fd5db46a9fd1f95a7b6462d105",
+      "date": "2026-11-15T13:27:45Z",
+      "entries": 638
+    },
+    {
+      "sha": "8336d97ad9bad5debfc9c7c1e16bc703b23d1651",
+      "tree_sha": "06acfe2e87ebffa4008373b33bd96cfa8be04afe",
+      "date": "2026-11-12T21:49:05Z",
+      "entries": 563
+    },
+    {
+      "sha": "02655f36a0593ed3b351e4dddc44d632820688ca",
+      "tree_sha": "fa854a8ce5e9c6668e6d48f03c23eae8a2f202ec",
+      "date": "2026-11-12T20:50:06Z",
+      "entries": 563
+    },
+    {
+      "sha": "a1a3bf0e54bd9252d12e970fd66ff241f994f422",
+      "tree_sha": "23f0b120b6e9cee99c549c29eeec8363259bb6dd",
+      "date": "2026-11-12T20:48:44Z",
+      "entries": 563
+    },
+    {
+      "sha": "f4dec83b8e1d9342d991e719d19c067eff4aee8e",
+      "tree_sha": "a342e0f3ed952db78a5cc174472787db3e967f88",
+      "date": "2026-11-12T20:27:04Z",
+      "entries": 563
+    },
+    {
+      "sha": "f8fb909ad4b2ccc8bd9258c6f58ee7c0386b3932",
+      "tree_sha": "73211868220f51b8d4b637cdfad56ff7d694cbec",
+      "date": "2026-11-12T20:12:55Z",
+      "entries": 563
+    },
+    {
+      "sha": "fdd5c0362cf52f839d38c33244b1e6be763d72f3",
+      "tree_sha": "e0d5e9cadf5c8fdf266a063315ef9dc6195ea13c",
+      "date": "2026-11-12T20:10:17Z",
+      "entries": 563
+    },
+    {
+      "sha": "1e6ba932b8a683118ea6b48fb041fc5db454325a",
+      "tree_sha": "80ff85b7e8fac6d6f16b01a5a8c0c0c9f05592b9",
+      "date": "2026-11-12T20:05:50Z",
+      "entries": 563
+    },
+    {
+      "sha": "28a2b21174b613063a5cd77d51792feb423ca6df",
+      "tree_sha": "4751ceb252e87046edebff63967a37ce7c3fd131",
+      "date": "2026-11-12T20:00:56Z",
+      "entries": 563
+    },
+    {
+      "sha": "b9c18999fb7e8f7ad667cfc137f9261faec3ab71",
+      "tree_sha": "6d5a9b193b27da33691a549ed92b31291a9e13c8",
+      "date": "2026-11-12T19:58:09Z",
+      "entries": 563
+    },
+    {
+      "sha": "ab24ba3b7f60c0a31feef48326b48dab15d20131",
+      "tree_sha": "1019a71759674ee43f69db64ec5bb6fddfc89f16",
+      "date": "2026-11-12T19:53:37Z",
+      "entries": 563
+    },
+    {
+      "sha": "ebf08b0bf51ad0c4747b516a1d212d8b4b02f51c",
+      "tree_sha": "fc6fa07c28324d4b4f4513dba9b5997e16af576b",
+      "date": "2026-11-12T19:51:06Z",
+      "entries": 563
+    },
+    {
+      "sha": "5c8cadeeb3182ec479b0c0f75e08489cf9876586",
+      "tree_sha": "ffc34cdd83c113daad881a3de67e1e3988e42e2a",
+      "date": "2026-11-12T19:46:18Z",
+      "entries": 563
+    },
+    {
+      "sha": "28b4d56ffd6a96a1be8a505b66a8285c273d82c9",
+      "tree_sha": "df8573655f2ca7ae5449b4f73dd85c8ae68873f2",
+      "date": "2026-11-12T19:36:26Z",
+      "entries": 563
+    },
+    {
+      "sha": "34ed9dd54b9613a2fd935a00fd667c8ca5d222d8",
+      "tree_sha": "a6aafe2927aaf974c7154653251723bb77bf1261",
+      "date": "2026-11-12T19:34:18Z",
+      "entries": 563
+    },
+    {
+      "sha": "dec6fc58ab7d240e96d737c2e97a2227121c1abb",
+      "tree_sha": "eef0b0ec77de3a74ebf7648a58367f92fdad1152",
+      "date": "2026-11-12T19:25:24Z",
+      "entries": 563
+    },
+    {
+      "sha": "497d56a02e8e6668b9e89e355b32b36226ab4870",
+      "tree_sha": "13fc87277832ba51dfd61d6457e45adc58b5538b",
+      "date": "2026-11-12T19:08:13Z",
+      "entries": 563
+    },
+    {
+      "sha": "12325de6135f19a0900d266a961847793be86262",
+      "tree_sha": "6a9ab13face123728e498dcc10378d9a6b21850b",
+      "date": "2026-11-12T18:55:21Z",
+      "entries": 563
+    },
+    {
+      "sha": "36d4394d009f9acc1d6436ae6ae6e620c1cdca23",
+      "tree_sha": "35e7cff9bc3e2ad0f66733ac0f4737c941fbde45",
+      "date": "2026-11-12T18:55:07Z",
+      "entries": 563
+    },
+    {
+      "sha": "70474f312e903450c68715eb84436ab3bb4f3050",
+      "tree_sha": "f365dace08c0e28dd006255cf4682375ceaeba17",
+      "date": "2026-11-12T16:53:20Z",
+      "entries": 562
+    },
+    {
+      "sha": "0d9207e4422a6c98d02a37985271aef05d0cc3b3",
+      "tree_sha": "305577079c6d6cc7cc9b6e41e25e88b03c801393",
+      "date": "2026-11-12T14:11:33Z",
+      "entries": 551
+    },
+    {
+      "sha": "7e3efd6b161112ed8cb710a2ab98e1b368394cca",
+      "tree_sha": "6368c37e6da2dc4c8227a0f7265b906f48d4001d",
+      "date": "2026-11-12T14:09:19Z",
+      "entries": 546
+    },
+    {
+      "sha": "e79dde344743f73c33130053a17b778124b19f35",
+      "tree_sha": "4e10347d48bf658a9b76aa2a4e59b760ab603b80",
+      "date": "2026-11-11T19:21:09Z",
+      "entries": 544
+    },
+    {
+      "sha": "925d37baf4dcde7c7548302efe11ae026ad4c337",
+      "tree_sha": "ca82884b0e8b0fc0476a371fc64d08ce232fa92c",
+      "date": "2026-11-11T17:44:33Z",
+      "entries": 543
+    },
+    {
+      "sha": "e314d62996ca8962cf06df521d883c663652e17c",
+      "tree_sha": "7e4563467231fab2db1d8a3ab86d3e9021266a49",
+      "date": "2026-11-11T13:38:14Z",
+      "entries": 543
+    },
+    {
+      "sha": "fa0fdbe1815a6a7657bef69c20eeac2fb8206cc3",
+      "tree_sha": "ca82884b0e8b0fc0476a371fc64d08ce232fa92c",
+      "date": "2026-11-10T00:13:54Z",
+      "entries": 543
+    },
+    {
+      "sha": "5433f03d8dc144e38068915d9673d70dcac75b4f",
+      "tree_sha": "56fcbd87550b7545fef2e28733be34df55f81eff",
+      "date": "2026-11-10T00:13:42Z",
+      "entries": 543
+    },
+    {
+      "sha": "ef1c6b07750a023fb500817477e727b7d901d1c0",
+      "tree_sha": "f3cc4579f33616e3228c18d03b2bd8107c79097d",
+      "date": "2026-11-09T23:43:25Z",
+      "entries": 543
+    },
+    {
+      "sha": "95ee9d9a89ecfdfc8d00bc5c8bcb15b922c67bde",
+      "tree_sha": "2d6c07076e2f960f147360c64232250544bd5cc6",
+      "date": "2026-11-09T21:45:27Z",
+      "entries": 467
+    },
+    {
+      "sha": "f2635396f136243c75b2ead60269ef896760fae1",
+      "tree_sha": "7e8b0cbd656aa0086bc2cb8055d54ca28f7277b2",
+      "date": "2026-11-09T21:43:42Z",
+      "entries": 467
+    },
+    {
+      "sha": "05c246c7f649f3cd201b1dca89f959f7118f44f5",
+      "tree_sha": "e53600bb395390768d08243af52682e505a17396",
+      "date": "2026-11-09T20:59:26Z",
+      "entries": 463
+    },
+    {
+      "sha": "3e51ded20a67929ce2264449965e39ee0c9dfea8",
+      "tree_sha": "fb9671d1905f6b1651d38e09af1eb765c23c4297",
+      "date": "2026-11-09T15:09:26Z",
+      "entries": 463
+    },
+    {
+      "sha": "bce537535b74f670a63a8ca3cc3adf4bc93eee28",
+      "tree_sha": "f14fbd91949e7a2366968f5382792af02d8a0edd",
+      "date": "2026-11-09T06:52:36Z",
+      "entries": 463
+    },
+    {
+      "sha": "fdd2a0c30ab57cd28f76583e1108d1a4eb6e4f0c",
+      "tree_sha": "40de5d39163ae2204539ba7b8ef63e74e0b0cacd",
+      "date": "2026-11-08T23:02:39Z",
+      "entries": 463
+    },
+    {
+      "sha": "c089a2e49c531f12bc6bfd598e0bcaf667c171a0",
+      "tree_sha": "a4af59517443aa48efcc1db25559d9ab78ac45fb",
+      "date": "2026-11-08T22:50:45Z",
+      "entries": 459
+    },
+    {
+      "sha": "2c5fac3d030abd6afc189a9de57aa19e29eb6411",
+      "tree_sha": "ef00edc9cb1aa38553cb81b88b0269c2404e4d6c",
+      "date": "2026-11-08T22:31:57Z",
+      "entries": 422
+    },
+    {
+      "sha": "44154a2ec882ea2b32c3d26203fae724ec15d6fb",
+      "tree_sha": "e36e28fb7cd5dfc68f808c06546922e5d3406d52",
+      "date": "2026-11-08T21:42:58Z",
+      "entries": 422
+    },
+    {
+      "sha": "c594b487ca9efa78ea2815fdfe630cd9a03b6eff",
+      "tree_sha": "eebfb38cab5d18fed24b8f845585ab47f02bf812",
+      "date": "2026-11-08T21:21:54Z",
+      "entries": 412
+    },
+    {
+      "sha": "690811648e64989d89bbd3a05e62f8dab7fe83b2",
+      "tree_sha": "d03cd59d387234a7fee2a999b9e05023136497e8",
+      "date": "2026-11-08T20:52:06Z",
+      "entries": 401
+    },
+    {
+      "sha": "c2c255c51749a702379959a70f4b64ad26c3b542",
+      "tree_sha": "256032ced872f33279af52a43065c266120575eb",
+      "date": "2026-11-08T20:50:11Z",
+      "entries": 401
+    },
+    {
+      "sha": "4996a187a04cc3e14f090ee61a955972910e7cab",
+      "tree_sha": "2184de1a30c9d33162c151b85a604e7afcc69a0c",
+      "date": "2026-11-08T11:45:22Z",
+      "entries": 401
+    },
+    {
+      "sha": "0e144b4022c992be00bf3d11c7f3cb9d5b20034e",
+      "tree_sha": "c27ef69b787146db780e2f7c91dee724b588193d",
+      "date": "2026-11-08T11:44:57Z",
+      "entries": 401
+    },
+    {
+      "sha": "b24987c5f3a0c3f0ab2acbce71a4f7db77e0b848",
+      "tree_sha": "075dc454f940ef189f41985b591bca123ad648d6",
+      "date": "2026-11-08T11:40:18Z",
+      "entries": 401
+    },
+    {
+      "sha": "3c690f79d1ee1cce915f41429b0db6585215800c",
+      "tree_sha": "b85f526773741f9605090800ba8ee8000a49702d",
+      "date": "2026-11-08T10:51:38Z",
+      "entries": 401
+    },
+    {
+      "sha": "e902b8c28e1de6a8fd1c23c9992103c67f4434c1",
+      "tree_sha": "dc96cc37a5697a5b0f0217e44d4e070146f32f16",
+      "date": "2026-11-07T16:57:35Z",
+      "entries": 401
+    },
+    {
+      "sha": "67bfbad236888bfdacd18c611a56a538ed754d3b",
+      "tree_sha": "cdef7c093961dd8bf4f47518408da1bc39b537d7",
+      "date": "2026-11-07T16:53:26Z",
+      "entries": 400
+    },
+    {
+      "sha": "d033641eee45236477f05cd587bb992ad1a899df",
+      "tree_sha": "48a3bef38421f4c07f0c984e3ca06557e3f2e221",
+      "date": "2026-11-07T15:25:59Z",
+      "entries": 361
+    },
+    {
+      "sha": "37ed484dfa0a0d47ace0c0c553a7cafae250da62",
+      "tree_sha": "b1eed0e7c68c953c7fb821d75c0805750129889b",
+      "date": "2026-11-07T15:25:21Z",
+      "entries": 361
+    },
+    {
+      "sha": "ea9ca75f292563fc4d2e9b00353e172aeaaaf31b",
+      "tree_sha": "8e9e5b00c2eb208c00e9fd0250a6fcc2cb8a47b1",
+      "date": "2026-11-07T15:24:38Z",
+      "entries": 360
+    },
+    {
+      "sha": "9b8c8ab5462dec2530c34b72012153c40e6b8e4f",
+      "tree_sha": "dcb981f97468d29291f3d2332a42ab5849bf0cd9",
+      "date": "2026-11-07T15:23:34Z",
+      "entries": 360
+    },
+    {
+      "sha": "29423a420b84d444a4efe7d6c6c858f9fabd6218",
+      "tree_sha": "b6b7eda12988bb97e721630910f823cf207e019a",
+      "date": "2026-11-07T15:21:23Z",
+      "entries": 359
+    },
+    {
+      "sha": "9671c25af1b3db316156173e77d7e45777fdec6f",
+      "tree_sha": "ee1a9518d6abc5134443a8893797082dec5542c3",
+      "date": "2026-11-07T15:18:53Z",
+      "entries": 358
+    },
+    {
+      "sha": "bd0946a4920d098b7b712f16438353e87ebb7757",
+      "tree_sha": "e9c729625796d1d0baf856b22939f344c62a88df",
+      "date": "2026-11-07T15:18:11Z",
+      "entries": 358
+    },
+    {
+      "sha": "ea23cf5666c951689a6ee3068181df6715b5fa06",
+      "tree_sha": "2c1b2bc87276266b39f43c8ece5e03abb0163783",
+      "date": "2026-11-07T15:16:58Z",
+      "entries": 353
+    },
+    {
+      "sha": "e122bcd5aa6da6c7251388457da130483d2dec05",
+      "tree_sha": "2ef066bda6844ee97905cc1d066ebad5272fdb13",
+      "date": "2026-11-07T15:16:27Z",
+      "entries": 353
+    },
+    {
+      "sha": "26bf6fad8ea7df920635a20f2ec4fa2a035b4d34",
+      "tree_sha": "1c0d8b88a0dde4a2390c75f06ef46d1b3c44a374",
+      "date": "2026-11-07T15:14:39Z",
+      "entries": 353
+    },
+    {
+      "sha": "9d977403e187fcc9ccb9fd2e619f020cd7ccb20a",
+      "tree_sha": "aa627f627c35358093108f9b56ddf0ca34e256e7",
+      "date": "2026-11-07T15:13:47Z",
+      "entries": 353
+    },
+    {
+      "sha": "438d3b492178a34b91470c19dd3cfbdaa2f223c8",
+      "tree_sha": "2ee80634523cbf6a6e0432b97268c9fd5e055c55",
+      "date": "2026-11-07T15:11:53Z",
+      "entries": 349
+    },
+    {
+      "sha": "824ce652599536c75897b10cc56bcd273cd285d0",
+      "tree_sha": "b17c4645f606c376b8614917c30d4209a92564c6",
+      "date": "2026-11-07T15:10:39Z",
+      "entries": 349
+    },
+    {
+      "sha": "b9a4cb72c82ec032abfb3bb395ff176fbc76021f",
+      "tree_sha": "f5ea73f2ce3e58c20658ef91b427a6f4b864d9ca",
+      "date": "2026-11-07T15:09:20Z",
+      "entries": 349
+    },
+    {
+      "sha": "1bfc0b32ac9f9accf6b8adfce185fee461a8c2b6",
+      "tree_sha": "9dfa6a1290f1ec22c65a230515cfbbdbddfea91f",
+      "date": "2026-11-07T15:07:57Z",
+      "entries": 314
+    },
+    {
+      "sha": "f3327bcc652febaf241b20916fcc4cf8355ad19b",
+      "tree_sha": "8b19b3d51a9ee203aacce5db6ca90ba22103d73b",
+      "date": "2026-11-07T15:07:08Z",
+      "entries": 314
+    },
+    {
+      "sha": "f70f9c125a6283d20ce343a060b3ac2ceaec8888",
+      "tree_sha": "fded7dc94d5e3396e18a925ade179134aed4e8b7",
+      "date": "2026-11-07T15:04:17Z",
+      "entries": 313
+    },
+    {
+      "sha": "8869097ea3d03852a9c9013e09cf60b01e8c68eb",
+      "tree_sha": "2f8284fed9896ab5b73bb28ff1bea56988f68461",
+      "date": "2026-11-07T14:32:58Z",
+      "entries": 311
+    },
+    {
+      "sha": "318c2a225ffde4eb9b30e92aad96f86163101bc3",
+      "tree_sha": "7df571bb27671ab0846ccfaa6a867b50bb267124",
+      "date": "2026-11-07T14:31:48Z",
+      "entries": 311
+    },
+    {
+      "sha": "9d9ff1dad6bfa5d337bceab82282f11a33858afd",
+      "tree_sha": "245823a04e58bc796b6991dfec2d27cdccf93748",
+      "date": "2026-11-07T14:15:10Z",
+      "entries": 309
+    },
+    {
+      "sha": "5c8d1ebc587c57c84b6c0fb2ff7545fdade67117",
+      "tree_sha": "3d32e22f290d252590646fb09896403a8fe9fa9e",
+      "date": "2026-11-07T11:18:20Z",
+      "entries": 298
+    },
+    {
+      "sha": "3346e2aa6a39ea22d1c063bc2bcda2986f630a5f",
+      "tree_sha": "a297f711c135eda779dcd452c22f0833a1772fd7",
+      "date": "2026-11-04T22:29:56Z",
+      "entries": 303
+    },
+    {
+      "sha": "2212a4c9235dac90c5f0ace5a2afc1d54af6517f",
+      "tree_sha": "40290414d92b79e6f3d66d6aeea32e536477f731",
+      "date": "2026-11-02T23:54:20Z",
+      "entries": 303
+    },
+    {
+      "sha": "097229a48635038bbc0539677fe4b12a46c0a731",
+      "tree_sha": "31fbdedb5c74f4c78253afd7650a981be8f6d16c",
+      "date": "2026-11-02T23:51:52Z",
+      "entries": 301
+    },
+    {
+      "sha": "43fc3f7986380825c6d797fe2333fdbff5b50192",
+      "tree_sha": "29f8defee03f1a9c946b4d89d8bc6af22100c52d",
+      "date": "2026-11-02T23:48:41Z",
+      "entries": 301
+    },
+    {
+      "sha": "ae317dbaf5e964878a2e338dab910345bc43b9db",
+      "tree_sha": "dbf049c8edfd2585ffc1c5f6cea52bfe0989a98b",
+      "date": "2026-11-02T23:46:30Z",
+      "entries": 300
+    },
+    {
+      "sha": "90bb1808c987cc8cabba8590a12938d1c59afab2",
+      "tree_sha": "a28f200b34b3dfc1a5b26d7d43ccc2346eb309e0",
+      "date": "2026-11-02T23:44:19Z",
+      "entries": 297
+    },
+    {
+      "sha": "6d54f8094bfca7a5bac5ccf274a968a6ab74ddcf",
+      "tree_sha": "e6286eae8c15c65ffe0830674777a82533822e21",
+      "date": "2026-11-02T23:42:08Z",
+      "entries": 294
+    },
+    {
+      "sha": "16ca3739801501c0347e629ad903076feb96f297",
+      "tree_sha": "e1bdd023f19a9d553f5e562a0ece4f5353b77bbc",
+      "date": "2026-11-02T23:39:43Z",
+      "entries": 294
+    },
+    {
+      "sha": "0b8ca6d6154f2829e404e8a8be96a611297f1ac7",
+      "tree_sha": "afed23476451e28c705fc24e7992346e9e2c6d3a",
+      "date": "2026-11-02T23:37:55Z",
+      "entries": 292
+    },
+    {
+      "sha": "c1c47bd85e8669157b91054123488dc6c44b7db9",
+      "tree_sha": "f24dbc348bfb57806d5dccd7ce633d2694bd591b",
+      "date": "2026-11-02T23:36:29Z",
+      "entries": 289
+    },
+    {
+      "sha": "6e617a326edbb504719a99c72a6a41454c0f60f5",
+      "tree_sha": "41511506660fadabd51e7a9a59d9e26dfe5af6fc",
+      "date": "2026-11-02T23:34:59Z",
+      "entries": 289
+    },
+    {
+      "sha": "1a4227ea9afa8c8955ca92ddbe002f29e5c77cb1",
+      "tree_sha": "8fca78c1d80e60c99a0d9810dffdb7655546116a",
+      "date": "2026-11-02T18:20:52Z",
+      "entries": 287
+    },
+    {
+      "sha": "6129746bd08812d62cea6af8c1936e3427bd16b3",
+      "tree_sha": "98a2a1c2c46b9a499c3e44a28139362d70ab3a03",
+      "date": "2026-11-01T17:15:29Z",
+      "entries": 286
+    },
+    {
+      "sha": "d4c116e178c90a86f9748b869d4bbd801c32c144",
+      "tree_sha": "7daaa2256372e44f4fa967a41d7a546aeb75d456",
+      "date": "2026-11-01T15:26:55Z",
+      "entries": 284
+    },
+    {
+      "sha": "b8bcc68f87a2a216ac048bc7fb36365c2002e8b0",
+      "tree_sha": "6f2d30c189f234c130be62583e4111ed107363e5",
+      "date": "2026-10-31T15:08:48Z",
+      "entries": 257
+    },
+    {
+      "sha": "d948966b989a9a8f838ce4f0a15b7711bafa21d6",
+      "tree_sha": "1ed0a3547047f017dcd6103a9071943d8fd7e0d2",
+      "date": "2026-10-31T11:49:47Z",
+      "entries": 257
+    },
+    {
+      "sha": "5c8dbbb4455a2635063088053711206aed14aa58",
+      "tree_sha": "ca6fbb3eed7a1b0652abea547eb93019f15ecbc4",
+      "date": "2026-10-31T11:35:41Z",
+      "entries": 255
+    },
+    {
+      "sha": "8a76d160641a430c0086bd1da1f817f2af813ff1",
+      "tree_sha": "3f1e9dc71a832bf9b85be1f87eb9059f0d80bc60",
+      "date": "2026-10-30T17:25:56Z",
+      "entries": 253
+    },
+    {
+      "sha": "45fe586888bbb6fd307a07c9167badb06af7c2da",
+      "tree_sha": "22c6a88b459b3b18d842426bf4fc00321fb9898f",
+      "date": "2026-10-29T22:44:30Z",
+      "entries": 251
+    },
+    {
+      "sha": "c06d47c9e340ddec35e8ce89a38bbbbfcfcfee9c",
+      "tree_sha": "0d92b0e97d988720d1394bcfd68584e8a3c47346",
+      "date": "2026-10-29T22:34:23Z",
+      "entries": 251
+    },
+    {
+      "sha": "4395fe2b258479328f6ba386798995889f5f85e2",
+      "tree_sha": "21b5acaf3a1a736b8349731dde5110ceaf3c60cf",
+      "date": "2026-10-29T21:49:37Z",
+      "entries": 250
+    },
+    {
+      "sha": "ab6f28a9eae9912acfbd27a6409195be46d1ff94",
+      "tree_sha": "314295bad76c0414b4ffeb83ee637a7a1fec06aa",
+      "date": "2026-10-29T20:47:20Z",
+      "entries": 243
+    },
+    {
+      "sha": "b28ceb487dd0704b4510af4ed10b54b0d9701482",
+      "tree_sha": "621604fa6315f7c76e05a7396fb3d241f4ff4a90",
+      "date": "2026-10-29T20:12:57Z",
+      "entries": 243
+    },
+    {
+      "sha": "04eb58f206808e8152078d0108df7ba689584910",
+      "tree_sha": "e570ab0734a87337b21b793e2e15f13f49cd6d72",
+      "date": "2026-10-29T16:16:47Z",
+      "entries": 200
+    },
+    {
+      "sha": "da5f5e22a6f5e0c811bcece8d6f2a1e0e4fa33ad",
+      "tree_sha": "0922415786e48687029a516a583ded0dbbc050a5",
+      "date": "2026-10-29T16:08:01Z",
+      "entries": 200
+    },
+    {
+      "sha": "74c2a1b3a43103fb8f3e8af48b76ad7311c01950",
+      "tree_sha": "84a99e0965d857396f7636bd77661b23b6321591",
+      "date": "2026-10-29T10:52:18Z",
+      "entries": 200
+    },
+    {
+      "sha": "38dbed50db75da814fd13c42a5033686964b9b3d",
+      "tree_sha": "c49d96c34dd8797947947af680d81e2c1720683b",
+      "date": "2026-10-28T15:57:25Z",
+      "entries": 200
+    },
+    {
+      "sha": "f2f988e8fe7ec68ccdd426d022f2fd733328b3c0",
+      "tree_sha": "7e78fd79ee10f7263ec2fb14274f7c336b672790",
+      "date": "2026-10-28T10:08:01Z",
+      "entries": 200
+    },
+    {
+      "sha": "ce2951bccaf8afb254ef15858ae72bdae60bc8d3",
+      "tree_sha": "4ad11cdd8bd540f873abc1ffe24f7bdac3ab3336",
+      "date": "2026-10-28T10:00:49Z",
+      "entries": 200
+    },
+    {
+      "sha": "a16731159636ce4a77588cc3db0cc55a20ed0e27",
+      "tree_sha": "2b6f7b8efdb0da1ae5ce09cbb7a7a4ad89097288",
+      "date": "2026-10-28T00:19:34Z",
+      "entries": 200
+    },
+    {
+      "sha": "58f5867f3ffb42375cd319cc0c04419cb4c2b39a",
+      "tree_sha": "1cedc25325937665815fd474776cd01891c7d6b3",
+      "date": "2026-10-28T00:17:08Z",
+      "entries": 200
+    },
+    {
+      "sha": "1cdaaeac70a2c4ea44a9615645935d3b46499a81",
+      "tree_sha": "d94986e8343b7dbcf32629159fb54d37836b2ad2",
+      "date": "2026-10-28T00:12:19Z",
+      "entries": 200
+    },
+    {
+      "sha": "f0a98865da1a58afc446bb80e96c153aa160f06f",
+      "tree_sha": "cf66d98ecc69610c98f00b16ef1873360ad2fc6a",
+      "date": "2026-10-28T00:09:51Z",
+      "entries": 200
+    },
+    {
+      "sha": "3a38387a3c8bfcf0b675809fa7d3581c6f7ae765",
+      "tree_sha": "5613deccfa41c6f9aea170736f0ded94e37b4ad3",
+      "date": "2026-10-27T23:50:52Z",
+      "entries": 200
+    },
+    {
+      "sha": "ed349369880716a815941cf8c3421b0334adeb11",
+      "tree_sha": "b85056337f6d7e1fbc38e96392b74559942078f1",
+      "date": "2026-10-27T22:27:52Z",
+      "entries": 200
+    },
+    {
+      "sha": "e614edfd672253133934aa7130987291e22c2c23",
+      "tree_sha": "4e1b546b31b0db8fcbac74c804c4b9816827119d",
+      "date": "2026-10-27T21:49:41Z",
+      "entries": 200
+    },
+    {
+      "sha": "130fea710fc8bba201bba1bd4c4efd3074a186fa",
+      "tree_sha": "e6e5b65d49ef8e508cdd1ac37bf36ad892772aa4",
+      "date": "2026-10-27T18:16:33Z",
+      "entries": 200
+    },
+    {
+      "sha": "1bb86ee5b19d23056c8c5332c7ad8c600e1c4aa6",
+      "tree_sha": "fcadeb4bc980b90db9cca1d5c6f2693ff42b9b04",
+      "date": "2026-10-27T17:17:28Z",
+      "entries": 163
+    },
+    {
+      "sha": "5b8c3f93d1c0122006d8c1c9c42379bb31f2f694",
+      "tree_sha": "a45308bba3a3c76b3cbb87a5d1bc66bc5b853443",
+      "date": "2026-10-27T16:15:27Z",
+      "entries": 156
+    },
+    {
+      "sha": "8d11ac30d7dcce150599b71ee878eec1078f9ca2",
+      "tree_sha": "0bc30ae9d4d9ce4eb3b8f66bf22dfda07959c0a9",
+      "date": "2026-10-17T16:49:15Z",
+      "entries": 156
+    },
+    {
+      "sha": "c8616bbbac69a0e566b485a857d6459f84e6cfbd",
+      "tree_sha": "e4ac5901b54e537d56b25693b7a02aa9be3931ea",
+      "date": "2026-10-17T14:52:43Z",
+      "entries": 155
+    },
+    {
+      "sha": "ab9687a0c3f1ebc959d4d63b4630c8b146f097e0",
+      "tree_sha": "961e350bd79e83ce3539196dca889c0ffb0a2eff",
+      "date": "2026-10-17T14:20:46Z",
+      "entries": 154
+    },
+    {
+      "sha": "ca2337bfa8612c5a8ebd856604a8c34b82d9a63a",
+      "tree_sha": "af9d3d740884416addf54b8cca5b81703ad17973",
+      "date": "2026-10-17T12:28:12Z",
+      "entries": 153
+    },
+    {
+      "sha": "7b2a28ab961ece4069fed8f7be4b7b9659320d3f",
+      "tree_sha": "87bf229541ddc9b04dcb32fbdac0774404e7ddab",
+      "date": "2026-10-17T12:28:05Z",
+      "entries": 153
+    },
+    {
+      "sha": "1dda7e166b193ef3522d2f3f3f21c47b5b97d645",
+      "tree_sha": "d575acbe6104cfecad7a2f2eba5f89104876dbcf",
+      "date": "2026-10-17T12:27:58Z",
+      "entries": 153
+    },
+    {
+      "sha": "9c96b4d941822023de8dd1d5a6d7502cbc4f89ec",
+      "tree_sha": "106ea43133addc503748c8bd8c85137ffca89dcb",
+      "date": "2026-10-17T12:22:02Z",
+      "entries": 152
+    },
+    {
+      "sha": "81938d69c46427f32711c25f18858184b36b8193",
+      "tree_sha": "b2cc6124489cfbe67f16168d8150b6e8dbb64cd9",
+      "date": "2026-10-17T12:21:45Z",
+      "entries": 152
+    },
+    {
+      "sha": "cb665d4707383939ed32400cf49e0e1f929af274",
+      "tree_sha": "4647af7226204a3c6d107f387605dc34038a788c",
+      "date": "2026-10-17T11:19:42Z",
+      "entries": 151
+    },
+    {
+      "sha": "cb8327b01e60a2302ea5cc2437d7680dca7b79c1",
+      "tree_sha": "fe2ace94e4fdad2646201ab22c45923c83345ef4",
+      "date": "2026-10-17T11:19:29Z",
+      "entries": 151
+    },
+    {
+      "sha": "024234c4c4d0f1f07f2cf0ec4d6b866876c2c391",
+      "tree_sha": "0d88250e6838c4a28ef7eb20f592403377f79882",
+      "date": "2026-10-17T11:06:55Z",
+      "entries": 150
+    },
+    {
+      "sha": "fe68696539f03499f3a4f4dc9b90092bbdfc0b0b",
+      "tree_sha": "5827ad55d71e023a95b495d3c7631e53923583ce",
+      "date": "2026-10-17T11:03:23Z",
+      "entries": 150
+    },
+    {
+      "sha": "99f100304de940fe174bccb8271e56d8b5202ce1",
+      "tree_sha": "5068584dcbe3a1c7aa13ff703f1e4b4fc1ca694f",
+      "date": "2026-10-17T11:03:02Z",
+      "entries": 146
+    },
+    {
+      "sha": "f7b661f593719d4f0a98a4db13dc33c0ad09824a",
+      "tree_sha": "4ddabcf07ace1790b7127de101906fc934f1b217",
+      "date": "2026-10-02T08:27:05Z",
+      "entries": 144
+    },
+    {
+      "sha": "5d6400d9ee19f07acc19e6e5e5487f18773699fd",
+      "tree_sha": "ba1ed542dcae5775a28f167808e131f9ec878340",
+      "date": "2026-10-02T08:26:42Z",
+      "entries": 142
+    },
+    {
+      "sha": "3331731313867467c80c6dad7009937553954151",
+      "tree_sha": "ffeed52f9e3af2f20dd7d61f907f8e299f96f6fc",
+      "date": "2026-10-02T08:26:04Z",
+      "entries": 135
+    },
+    {
+      "sha": "0c6ea00f96bb3b8c19c9fb8f1cd339c70561be52",
+      "tree_sha": "7b98845add1e3d15ee8f66471b4eb26308ca94f8",
+      "date": "2026-10-02T08:25:27Z",
+      "entries": 105
+    },
+    {
+      "sha": "e3fc355f90dc216de6fa9516217b110f2d848795",
+      "tree_sha": "9917130b6d1c3d74ec8ebbcc9da53353e1b0b758",
+      "date": "2026-10-02T08:24:37Z",
+      "entries": 77
+    },
+    {
+      "sha": "3374c8001703db7f43c24c4240dd12826b48aa97",
+      "tree_sha": "ce225ff734efbdaacf29fb1184c167a2d7e08493",
+      "date": "2026-10-02T08:24:18Z",
+      "entries": 69
+    },
+    {
+      "sha": "44ac40d8298af13cb37c19462cba85e9e9b3561c",
+      "tree_sha": "c5b7d96010c62786b016b57850f6ec3914e2032f",
+      "date": "2026-10-02T08:23:57Z",
+      "entries": 67
+    },
+    {
+      "sha": "9f91df44a35a6019ac34b1eb526a062250c69b1a",
+      "tree_sha": "e22a6b6bfb194cf46b4aade648ba5b19220ff369",
+      "date": "2026-10-02T08:23:40Z",
+      "entries": 64
+    },
+    {
+      "sha": "0a6856001d5c1d3978f5807ed214abeac81f3d50",
+      "tree_sha": "194371f8f4df1f69a9c997eccffd469df0f61733",
+      "date": "2026-10-02T08:22:48Z",
+      "entries": 54
+    },
+    {
+      "sha": "35a69be6bf5e66658cc4e7998664b153a02dbfb9",
+      "tree_sha": "aa8ff91ae47c08e60f64a7eb93d0f29948b69a58",
+      "date": "2026-10-02T08:20:43Z",
+      "entries": 33
+    },
+    {
+      "sha": "85ae3f47eecf38fbaf3cc912d42d066f5d293271",
+      "tree_sha": "cf3775b04349095487fdc96f73938320b9488b0c",
+      "date": "2026-10-02T08:18:16Z",
+      "entries": 5
+    },
+    {
+      "sha": "6f4d2a050ce6ea66e6d35f1077c94464558f73b7",
+      "tree_sha": "2e8b81eef15b42abb2bf0f765b8b22a5d6b3d623",
+      "date": "2026-11-07T15:57:13Z",
+      "entries": 352
+    },
+    {
+      "sha": "3316675f1d24cfb62453057034a20d55dd780885",
+      "tree_sha": "239a99ea5b2bfa21c920189fc7657ccf3db14003",
+      "date": "2026-11-07T15:54:51Z",
+      "entries": 351
+    },
+    {
+      "sha": "f7c4a17c6058330fbbe60dd281b030ac4717f69a",
+      "tree_sha": "b6a6b850adb7bb0d2490454b6c35f9e63a56124d",
+      "date": "2026-11-04T00:24:54Z",
+      "entries": 321
+    },
+    {
+      "sha": "65a461eb822849ce8d9ed93641907dfbc465c00f",
+      "tree_sha": "efab3ecb73b2be5246d8c07b8b9885edc32f9996",
+      "date": "2026-11-04T00:21:07Z",
+      "entries": 320
+    },
+    {
+      "sha": "59158e2ec2255bd8c39ccf3ac4ec91e4001605e5",
+      "tree_sha": "d384e995351d4dff10e98828682e4874e80c6764",
+      "date": "2026-11-04T00:19:26Z",
+      "entries": 322
+    },
+    {
+      "sha": "8cd4c7120d2a6e480785c90b3fb8f382bba00599",
+      "tree_sha": "91db660fb631f8cc5912f1a85e98248a56f51cdf",
+      "date": "2026-11-04T00:14:17Z",
+      "entries": 308
+    },
+    {
+      "sha": "ffb498e7ddbb0142b7de2b9ab8585d2241b7ce94",
+      "tree_sha": "5811b7a46c38f6d5f78778a81f58a1f92171a380",
+      "date": "2026-11-03T23:56:37Z",
+      "entries": 306
+    },
+    {
+      "sha": "5bba55d1f8824d1635bf32dacff6f50594d1890f",
+      "tree_sha": "a0f1ecf2eb87d0af50fdae3744b003c5a4351421",
+      "date": "2026-11-03T23:52:48Z",
+      "entries": 306
+    },
+    {
+      "sha": "388caeb5fdd0bac484516c6cd77ec487bc437e25",
+      "tree_sha": "cb515c9f4a32d2f228bc34249dfbd7e68b1b716e",
+      "date": "2026-11-03T18:15:55Z",
+      "entries": 294
+    },
+    {
+      "sha": "118d39c31d0181d858110ac3eda9b4297015d667",
+      "tree_sha": "8da864feef4776b91af66d1c8a110443c6c223af",
+      "date": "2026-11-04T21:55:01Z",
+      "entries": 296
+    },
+    {
+      "sha": "e59116496886b82cb5dbf16b334dd561c602b7fe",
+      "tree_sha": "bde8539f0fa63c0f1ccba28419986220aab7fccc",
+      "date": "2026-11-04T11:08:44Z",
+      "entries": 295
+    },
+    {
+      "sha": "e0a62634cc821af71f6ceeb819180614f70b3b16",
+      "tree_sha": "2001422642943eb33909d5312bc073bf5d13c72a",
+      "date": "2026-11-04T10:49:46Z",
+      "entries": 295
+    },
+    {
+      "sha": "abdd80aa8deae937f7b5a94950ebdc636cde3a80",
+      "tree_sha": "52522326f76c6d5fd77a9d1406fc1f4d16181267",
+      "date": "2026-11-04T10:49:12Z",
+      "entries": 295
+    },
+    {
+      "sha": "da70329c3d1cb07bbd3380d563e2cc600541a8dc",
+      "tree_sha": "52da99844a32e1eac10a74890ad33ecc40949b85",
+      "date": "2026-11-03T12:58:55Z",
+      "entries": 295
+    },
+    {
+      "sha": "df466919ab60d619f6abb1e3577b2cad103615b1",
+      "tree_sha": "0aa50a96f146b2a93bdf7bf32de6f07a3962375b",
+      "date": "2026-11-03T10:59:11Z",
+      "entries": 294
+    },
+    {
+      "sha": "85813eff130949b757cdc3c33a34815dc41f3d6f",
+      "tree_sha": "6840075e64f2daba16c2c67b5bc304df66ea3c93",
+      "date": "2026-11-03T10:56:15Z",
+      "entries": 294
+    },
+    {
+      "sha": "8791f9fc474cfc8605c2f5d2ee6d35aea0a3192d",
+      "tree_sha": "7a48eea24767bdae7ad986bac8ff34f90e338efa",
+      "date": "2026-11-03T10:52:16Z",
+      "entries": 291
+    },
+    {
+      "sha": "44790b96af7c945742f8dfed5b4af067dea559ae",
+      "tree_sha": "dcd358a76590d41cb29e4ba05b1fda1231082d2d",
+      "date": "2026-11-03T10:50:42Z",
+      "entries": 291
+    },
+    {
+      "sha": "d041bf0a6d858654fef8d205902f09f5ea4418db",
+      "tree_sha": "c7ee842b342ae3144bf418d6a3382305116dcee1",
+      "date": "2026-12-08T10:40:22Z",
+      "entries": 3367
+    },
+    {
+      "sha": "6840d9de07ae6d994fc618ed9674eff31372a49e",
+      "tree_sha": "9037d9a5c82b34b9ab8f3862523911fc4d780733",
+      "date": "2026-12-07T12:22:59Z",
+      "entries": 3366
+    },
+    {
+      "sha": "3ffcb10c3f47849c68acad90349abbf60f24e635",
+      "tree_sha": "0af7188387ad815ab628cf897d520743b2fa5fa6",
+      "date": "2026-12-06T21:16:34Z",
+      "entries": 3365
+    },
+    {
+      "sha": "2936f8d541929314e2c7f8d9063633c2ba3d001f",
+      "tree_sha": "20a6a52116b9cbc3268e1f9ca3396c526fcd5763",
+      "date": "2026-12-03T09:16:22Z",
+      "entries": 3364
+    },
+    {
+      "sha": "33f9a45b01b0045699e7cad8b582ed5c8447633e",
+      "tree_sha": "b352398a73e46c8757f0c97fffe36ece8c65fe5b",
+      "date": "2026-10-28T02:18:37Z",
+      "entries": 3363
+    },
+    {
+      "sha": "923e84ca9b92d111535ae245e137601b8856bbf8",
+      "tree_sha": "95fd6bf2a6310cdd1b3091fe78490fa210c9905c",
+      "date": "2026-10-27T12:46:40Z",
+      "entries": 3362
+    },
+    {
+      "sha": "bfa48866a0ac3c6da56ea27b156fdaf38cd79740",
+      "tree_sha": "e5a29cf649d1ae2d117d2d616530e6d5605fc36c",
+      "date": "2026-10-21T14:11:29Z",
+      "entries": 3361
+    },
+    {
+      "sha": "58151c0bf4b87835eeca4ac93ca15cfb552ad8de",
+      "tree_sha": "c64596edda198201921d43f2975d07ce36a02bcb",
+      "date": "2026-10-20T11:53:33Z",
+      "entries": 3360
+    },
+    {
+      "sha": "97399b8010dc1757da2e49e4f98859b57031a56d",
+      "tree_sha": "820661d0ef06476ac9cb3c2399bd404a4e2408b5",
+      "date": "2026-10-20T11:39:58Z",
+      "entries": 3359
+    },
+    {
+      "sha": "421ce06063a4bf945109c7c4f159771c553f5965",
+      "tree_sha": "1697b34e0db7132a322afb4236733561bffe1d16",
+      "date": "2026-10-20T11:28:31Z",
+      "entries": 3359
+    },
+    {
+      "sha": "d29b8758e099a2e7be71b0f3cd72fe6919e5c67d",
+      "tree_sha": "ccbda0f1b013880ba79a92832dcc06d59589decf",
+      "date": "2026-10-20T11:28:14Z",
+      "entries": 3359
+    },
+    {
+      "sha": "917320e6b6ca0e35bb4372379d7e2f7772a171c0",
+      "tree_sha": "8f6b3fdf46cf0b1a2ff2fc1e05006e38e5d1eae0",
+      "date": "2026-10-20T11:24:04Z",
+      "entries": 3354
+    },
+    {
+      "sha": "95d4256134520a7cafe50abf8eb4cc9c0f2287fa",
+      "tree_sha": "59232275bfb186fbf3981967aa3ee92259b30e52",
+      "date": "2026-10-20T11:20:34Z",
+      "entries": 3353
+    },
+    {
+      "sha": "807577b2cbeab9ee96f1bb06976f1a9dff277b91",
+      "tree_sha": "f86f1ccf8da2594b8405675ae7618e00dc12573a",
+      "date": "2026-10-20T11:15:03Z",
+      "entries": 3351
+    },
+    {
+      "sha": "4397e9cc051e4320b0d332f85027389bf54cd9db",
+      "tree_sha": "126742d5391b326c8544d281f80af583433bb1a0",
+      "date": "2026-10-20T11:10:44Z",
+      "entries": 3350
+    },
+    {
+      "sha": "594895faa0126400d445e0987c4011d117b6adcf",
+      "tree_sha": "d7cfe329720748a5bf2eb379035f598a3ff9e3cd",
+      "date": "2026-10-20T10:53:00Z",
+      "entries": 3336
+    },
+    {
+      "sha": "391bccf348ea3797aa466e4bb4aa45c72d5e6efd",
+      "tree_sha": "f5effdec20856ef1e802c55f2dbbe78cd7ef9e2c",
+      "date": "2026-10-20T10:49:54Z",
+      "entries": 3333
+    },
+    {
+      "sha": "69a3d058f7fadd3d90daffd8e3a4b93704957e73",
+      "tree_sha": "4e031635086ffe1be10f1e77c74bcc30cf01e518",
+      "date": "2026-10-20T10:44:06Z",
+      "entries": 3327
+    },
+    {
+      "sha": "b787ea2fb22b8990b9980d86d1ecab7a4389d1b6",
+      "tree_sha": "34776c2d91b2f28be69c77b1f600f95a6261125c",
+      "date": "2026-10-20T10:41:18Z",
+      "entries": 3325
+    },
+    {
+      "sha": "d7234309a3a97111a643a7a9671504c001b50731",
+      "tree_sha": "d273554de294db1e588715d6f6ca993a30eb02b5",
+      "date": "2026-10-20T10:35:18Z",
+      "entries": 3309
+    },
+    {
+      "sha": "10d8b1decd87df7d3224c6d1d4c76b865411533d",
+      "tree_sha": "6d219a3e0769f2d5e98017f6fba448415e4c1eb1",
+      "date": "2026-10-20T10:29:46Z",
+      "entries": 3306
+    },
+    {
+      "sha": "145850b700c89eb0a2aa220f965bed19737193d5",
+      "tree_sha": "14b61bdf9bd3161a97c0bc80ea6ad7cd689ed96d",
+      "date": "2026-10-20T10:27:32Z",
+      "entries": 3306
+    },
+    {
+      "sha": "41d5e03f373d2d0e8b56ba8d02728a7543ffef24",
+      "tree_sha": "f989f12a3de9bf7ea69867aa04026d2b89893c6b",
+      "date": "2026-10-20T09:57:37Z",
+      "entries": 3267
+    },
+    {
+      "sha": "f2f3190fc59ecb60ed58e2e160b63c6b7c2535f1",
+      "tree_sha": "765f3a6ba5a8dd7fb01b1edf79f0399b1eb52ac7",
+      "date": "2026-10-20T09:52:19Z",
+      "entries": 3267
+    },
+    {
+      "sha": "df56c315b8781b40ceef71b055c58e52faf36d2c",
+      "tree_sha": "dc8f58ffac19fd6cc1fc94e7988d7ad71dce3da0",
+      "date": "2026-10-20T09:24:01Z",
+      "entries": 3265
+    },
+    {
+      "sha": "2c7a05c2d5e28207e150c9e6736e7cdcf809c802",
+      "tree_sha": "5c6059a7ca09809e5eead06ab1a342c53a003db2",
+      "date": "2026-10-20T09:16:21Z",
+      "entries": 3264
+    },
+    {
+      "sha": "b475fc3a45dd6fe47aea16ce4b6bc12c3119e23b",
+      "tree_sha": "4c837af4e29217599322510c9e44c53a252546cb",
+      "date": "2026-10-20T08:47:01Z",
+      "entries": 3264
+    },
+    {
+      "sha": "ce1d5c35ba1f3cc9ec1592bb3cbad9e00bb85d66",
+      "tree_sha": "f2211780a1f49364800bb95c36b0eeebfed0ccf4",
+      "date": "2026-10-20T08:30:46Z",
+      "entries": 3264
+    },
+    {
+      "sha": "8456e1cfb370ae7823f99b6cce118d148a93d30b",
+      "tree_sha": "521668ca94b3ae38a1c5646700c14ce321663fa2",
+      "date": "2026-10-20T08:13:30Z",
+      "entries": 3264
+    },
+    {
+      "sha": "0b675a0e8ff6ab5fa60c2348dd586c601fcbfbd4",
+      "tree_sha": "24437c8b3f4462e355ace902e39d7d83eb3956a4",
+      "date": "2026-10-20T07:48:25Z",
+      "entries": 3264
+    },
+    {
+      "sha": "c8ab799e201f4fd8f2b0376e8f7cddabfd04424f",
+      "tree_sha": "2176888411084c756d90f9965031206ebcc14704",
+      "date": "2026-10-20T07:27:47Z",
+      "entries": 3264
+    },
+    {
+      "sha": "b728ff5e6bf050fb700cda07f571fe8a1f9026eb",
+      "tree_sha": "ebd82b3a47b2608f47ac5f4f62b302975bf37dd6",
+      "date": "2026-10-20T07:10:13Z",
+      "entries": 3264
+    },
+    {
+      "sha": "ea5718efb56eea7e0a8c32e69bdc75099c226146",
+      "tree_sha": "e8d5d8512ca41ad8e4578e46e0c674c96abf7c08",
+      "date": "2026-10-20T06:56:20Z",
+      "entries": 3264
+    },
+    {
+      "sha": "83b60fe452c2125520c61941664e7b7ad51b6bbc",
+      "tree_sha": "d69902dcd4dbeadd715c9b57d6a80cf582ac8e15",
+      "date": "2026-10-20T06:52:56Z",
+      "entries": 3264
+    },
+    {
+      "sha": "a1bc73ddfe1d6eaff0a6d8f0a846f2a4305bbf96",
+      "tree_sha": "9dfc3570ac64cc49cfb7665b7b58ef4d877b6960",
+      "date": "2026-10-20T06:50:18Z",
+      "entries": 3264
+    },
+    {
+      "sha": "45cc8a20a8f7c3d2ec5720154dc89e42bea4f52d",
+      "tree_sha": "20b116264d612940e69279fcee04e3fa343b2c37",
+      "date": "2026-10-20T06:47:42Z",
+      "entries": 3264
+    },
+    {
+      "sha": "f139e139a7218bd84b0efe5c2e7bca1e3e7c3b97",
+      "tree_sha": "bc9254b4e7922ee9ad429888167ebee349c0d446",
+      "date": "2026-10-20T06:45:07Z",
+      "entries": 3264
+    },
+    {
+      "sha": "235e90cfa91f73634f4c5eb4c781c4add42c1a65",
+      "tree_sha": "9b9e0c6c9696194e59b84b043d15cb911589b79f",
+      "date": "2026-10-20T06:44:09Z",
+      "entries": 3264
+    },
+    {
+      "sha": "1a2fbd0f0e6ba3b50138e15c46796f17399a35e8",
+      "tree_sha": "23cfb6c8ae2d167b7565b324d6504252a527a074",
+      "date": "2026-10-20T06:43:09Z",
+      "entries": 3264
+    },
+    {
+      "sha": "bdcfff65bdada5aacaef7426bbec43bde07d9aaa",
+      "tree_sha": "3fd6404a875febde9bf35fb3ec3515712c03b8c1",
+      "date": "2026-10-20T06:41:49Z",
+      "entries": 3264
+    },
+    {
+      "sha": "bd392ba29a8dd39ae04f2010d7314b1900142073",
+      "tree_sha": "7f1373de198fac9c160c4b6fc2e200743ee810b7",
+      "date": "2026-10-19T02:58:48Z",
+      "entries": 3262
+    },
+    {
+      "sha": "355019871cc50df7d7d1c06aa538b2e32c6738c8",
+      "tree_sha": "df85593025cf175d64fa7c364c480d9b24381bc3",
+      "date": "2026-10-19T02:55:36Z",
+      "entries": 3262
+    },
+    {
+      "sha": "2789b7c198675269d01b05351ddb21dacb857c6a",
+      "tree_sha": "e16f6530b0bb923cd15c6fcc3692bea8b1452aa1",
+      "date": "2026-10-19T02:52:19Z",
+      "entries": 3262
+    },
+    {
+      "sha": "ece872471beecba007430d6a125d0fc194215520",
+      "tree_sha": "5bbe6ae0618d5de3af6cfbc19bd936421a7b93c8",
+      "date": "2026-10-19T02:48:51Z",
+      "entries": 3262
+    },
+    {
+      "sha": "6e03828899815a0ff4e8b17d7c11326bb355b111",
+      "tree_sha": "ba014417ad1e9556e5bb5cf3c94fb9e4719b1476",
+      "date": "2026-10-19T02:45:42Z",
+      "entries": 3262
+    },
+    {
+      "sha": "1647005e4139da20be4983448406798e092efeaf",
+      "tree_sha": "16f006694926e4c27a289678648173d60e1be301",
+      "date": "2026-10-19T02:42:30Z",
+      "entries": 3262
+    },
+    {
+      "sha": "5cb37b4a0a4d3d4e024d0a5e5e2de6e572dff9fa",
+      "tree_sha": "de35512b6281f41ff8d9d700bbbf9207c5bed2c2",
+      "date": "2026-10-19T02:39:15Z",
+      "entries": 3262
+    },
+    {
+      "sha": "8d78b802cc9d179aa3899ee18d03db65a780b0cb",
+      "tree_sha": "d98e7611b49d04f565574f702f33543fda9d46c9",
+      "date": "2026-10-19T02:35:57Z",
+      "entries": 3262
+    },
+    {
+      "sha": "c882287f958b20457bdee6a0628385438c168b1e",
+      "tree_sha": "d7810b638d17e295adb7ad5900ba401ab112d1a3",
+      "date": "2026-10-19T02:32:43Z",
+      "entries": 3262
+    },
+    {
+      "sha": "500efdbbc088ac9603c44b5f6da148c42f42e48b",
+      "tree_sha": "ed827a3da9df363047eb0562c7d83f96e3431ac8",
+      "date": "2026-10-19T02:29:29Z",
+      "entries": 3262
+    },
+    {
+      "sha": "d3b7186eabfa45be733bc64faa48cd3c76aee136",
+      "tree_sha": "2419546cd1245f0ec49dd513552f30051fcf0c25",
+      "date": "2026-10-19T02:26:12Z",
+      "entries": 3262
+    },
+    {
+      "sha": "d0fcba90448812f9763efcbbe2bce04d3c427af7",
+      "tree_sha": "3d63815b1b8fe95af06e1660cbf8d57b18967fa0",
+      "date": "2026-10-19T02:22:59Z",
+      "entries": 3262
+    },
+    {
+      "sha": "37fe4e40bb63af9a56d4ce75a3ad4f9fc3bcec2a",
+      "tree_sha": "4f7ed49286aad2f9b3f8f57a7a6cd9f9f22bb33c",
+      "date": "2026-10-19T02:19:45Z",
+      "entries": 3262
+    },
+    {
+      "sha": "133f8599daa7f158a1974989e2de99fe180f1286",
+      "tree_sha": "cc85f4bd95d1c701783f4b5435dbc27bd5503f3a",
+      "date": "2026-10-19T02:16:23Z",
+      "entries": 3262
+    },
+    {
+      "sha": "cb9df3e60fc004b284665ebd503e592876dfa354",
+      "tree_sha": "c7ab3a0ec67230cf557896dd4cfcedc308068d6a",
+      "date": "2026-10-19T02:13:16Z",
+      "entries": 3262
+    },
+    {
+      "sha": "5b08bbb12b97ae8af235b334836ca474f462a475",
+      "tree_sha": "2384c4ec990dd69d15dc1fcb719ddb642e3c6a5f",
+      "date": "2026-10-19T02:10:03Z",
+      "entries": 3262
+    },
+    {
+      "sha": "ce50611a79470fb539d17baa2a4d5356d46c06fa",
+      "tree_sha": "64ab0825aeb33fa085322396a1cd6b1d82407a0f",
+      "date": "2026-10-19T02:02:22Z",
+      "entries": 3257
+    },
+    {
+      "sha": "c7d911ab05f5e64fd7d25b6fff0a47c60469bb53",
+      "tree_sha": "dac82efe46c7733309cb90b86828387404135630",
+      "date": "2026-10-19T01:57:51Z",
+      "entries": 3257
+    },
+    {
+      "sha": "d9ce820c6d0b45e3d8ff57bc65e2910ed0ce79ce",
+      "tree_sha": "a3ff2a4a8cfd4914741ee981636d918eba453845",
+      "date": "2026-10-19T01:54:34Z",
+      "entries": 3257
+    },
+    {
+      "sha": "7be93828bced8bc5ef594e7092c42f17c392f9a5",
+      "tree_sha": "0cfdd0366448d7f43cd9683ef2e035a3a207a521",
+      "date": "2026-10-19T01:51:19Z",
+      "entries": 3257
+    },
+    {
+      "sha": "c2e7c6b56d3a39f8aa0aee489a541b9f6c429111",
+      "tree_sha": "f4574028d869a647d22294be73f8fd31521bd005",
+      "date": "2026-10-19T01:48:06Z",
+      "entries": 3257
+    },
+    {
+      "sha": "7bf398ac2ff40c53aa7d8ebfa6aae0561e81c18d",
+      "tree_sha": "8d3f9c127aaaf5441ce7493ba770ebdeb34b5f53",
+      "date": "2026-10-19T01:44:52Z",
+      "entries": 3257
+    },
+    {
+      "sha": "53a6eb209e465984a9a19fe7a8e09c1d5d2fa212",
+      "tree_sha": "c4d184f2edac6bf76b4aae2b5a5d30c100a63f6d",
+      "date": "2026-10-19T01:41:43Z",
+      "entries": 3257
+    },
+    {
+      "sha": "563ec0cbbbe22316e14ffed7742cd098dc0c5ad6",
+      "tree_sha": "b61002fa96b86027d502bee1fd9be96d09100e7d",
+      "date": "2026-10-19T01:38:31Z",
+      "entries": 3257
+    },
+    {
+      "sha": "6a960e76182c1f61ddb05c6e3274d70c712de943",
+      "tree_sha": "79ef910d5ea1e962407c657222d16378057fb389",
+      "date": "2026-10-19T01:35:07Z",
+      "entries": 3257
+    },
+    {
+      "sha": "91a6b46b0ae7da36388e6befcfec314668ce6f75",
+      "tree_sha": "7b82f7e1eef62cad72323e5d59003b83f580da9d",
+      "date": "2026-10-19T01:31:50Z",
+      "entries": 3257
+    },
+    {
+      "sha": "b4a54006e18666c64dd4eebc193dfe3a88a01f7b",
+      "tree_sha": "12d6cf81b3e3b904dedc2c2b80bde8c04eb4ff78",
+      "date": "2026-10-19T01:28:29Z",
+      "entries": 3257
+    },
+    {
+      "sha": "a03e6ae024b469b90f9309d91e09eb571300e310",
+      "tree_sha": "fabe8286cd72b57779a02498f5ab47e9e5cce5bb",
+      "date": "2026-10-19T01:25:14Z",
+      "entries": 3257
+    },
+    {
+      "sha": "558eed2fcd8322eb5b155dce7a19f35d8b0bd4d9",
+      "tree_sha": "f1360ddb871ceb4d50b213dc0b9adc8bb7f4e08f",
+      "date": "2026-10-19T01:20:54Z",
+      "entries": 3257
+    },
+    {
+      "sha": "85059e25f7af2ca1ad60caf33a5a90a5a8e1de73",
+      "tree_sha": "ed4d36b598911990c862cb8d4807b179267a15e8",
+      "date": "2026-10-19T01:17:23Z",
+      "entries": 3257
+    },
+    {
+      "sha": "81de1b26c941c90e7fc9277689f124a84da64915",
+      "tree_sha": "e2ed8d1606328b6b3f220ec2af1005cf1950e186",
+      "date": "2026-10-19T01:14:00Z",
+      "entries": 3257
+    },
+    {
+      "sha": "fe30d6129ae6f65c2cd22809dcd61105d2125111",
+      "tree_sha": "246ed7d0ce0e423d4602d8dd64872b18d49bd6f9",
+      "date": "2026-10-19T01:10:38Z",
+      "entries": 3257
+    },
+    {
+      "sha": "306fb9e51eefb664f640d56a10397c0aea24e7d1",
+      "tree_sha": "a7c1254903def469b3eb3b04c160b2d40eea2a73",
+      "date": "2026-10-19T01:07:16Z",
+      "entries": 3257
+    },
+    {
+      "sha": "05ec14fd74a371c3988d107b3d09be6948d7a137",
+      "tree_sha": "9763e9295ed967884235344e5c36987936b27890",
+      "date": "2026-10-19T01:03:49Z",
+      "entries": 3257
+    },
+    {
+      "sha": "bc2c9c8404cd6dff7e7100110f4a205a63c96689",
+      "tree_sha": "aaca16f02dc9c6edebc983af881452c269d7b17b",
+      "date": "2026-10-19T01:00:21Z",
+      "entries": 3257
+    },
+    {
+      "sha": "f1b0b8828cf5deb63c42040f1ba0453089e91763",
+      "tree_sha": "36383f0dac8d427f1b15085f287cca6178e9428e",
+      "date": "2026-10-19T00:56:56Z",
+      "entries": 3257
+    },
+    {
+      "sha": "726e8b0fa98c16830ed9e214a5da2779582587cb",
+      "tree_sha": "5be6fa28699f99637e7b1c2f069f52360ea6c552",
+      "date": "2026-10-19T00:53:29Z",
+      "entries": 3257
+    },
+    {
+      "sha": "7a4a08fae87385cce735ce0b406812f829464893",
+      "tree_sha": "74ddc5c63a8468144e3fddfdda79d924ad09c458",
+      "date": "2026-10-19T00:49:51Z",
+      "entries": 3257
+    },
+    {
+      "sha": "1bdfc82af2c429143349cea8c9a2ffc2b9f5be07",
+      "tree_sha": "b0fc81bd462e0a7de7c98806b09aa73898b7b337",
+      "date": "2026-10-19T00:30:06Z",
+      "entries": 3252
+    },
+    {
+      "sha": "af9f6eb18cd0abd2705b4b44544b6da192985558",
+      "tree_sha": "d6bb701546b3d69b9b79e02d5cfc820915c37dc9",
+      "date": "2026-10-19T00:25:24Z",
+      "entries": 3252
+    },
+    {
+      "sha": "cd37df5c004e66c3adab4a96af86854dfdb1a3d3",
+      "tree_sha": "c0d9e52e0604e43842c55144224400e2c6334332",
+      "date": "2026-10-19T00:20:35Z",
+      "entries": 3252
+    },
+    {
+      "sha": "07ead630e706c4b5675dd0f3e5da8a98cd3b9fbb",
+      "tree_sha": "0942e5928de104e7c3791879ed0e1ddb59f21c03",
+      "date": "2026-10-19T00:16:56Z",
+      "entries": 3252
+    },
+    {
+      "sha": "4a1625904cace44aa36d1638b40590e03c15fa9f",
+      "tree_sha": "506b82a99a67d2d686a2f88b406c1aa6ca265721",
+      "date": "2026-10-19T00:12:56Z",
+      "entries": 3252
+    },
+    {
+      "sha": "6ef2a1da29f7350afd3ddb9175598aa993dc2c51",
+      "tree_sha": "e7415dfa41f64d2e91e7b92dfeecbcd879699ad5",
+      "date": "2026-10-19T00:08:40Z",
+      "entries": 3252
+    },
+    {
+      "sha": "998728cf534a065e8df8708dbd2e3473d8b3fc63",
+      "tree_sha": "927cbd5d2334b271da468bb4085cb71e87b3e86f",
+      "date": "2026-10-19T00:04:13Z",
+      "entries": 3252
+    },
+    {
+      "sha": "a8dc44939a73c832032e2cc909ff9eec665c54a3",
+      "tree_sha": "31de748a250e2dd6c75ee18698184f53974b3e93",
+      "date": "2026-10-18T23:58:43Z",
+      "entries": 3249
+    },
+    {
+      "sha": "09e7aaf6b8158b16644e83f5765ab3b7b21e6c8b",
+      "tree_sha": "371cc3af8ba4f46fdafa009620d88b510d0ab6aa",
+      "date": "2026-10-18T23:53:59Z",
+      "entries": 3246
+    },
+    {
+      "sha": "e177cf669d0658a0718154a9d2e315f28af64bd6",
+      "tree_sha": "fd8f59ccd0a6e178decbbbefef68ee6d4f061ece",
+      "date": "2026-10-18T23:46:52Z",
+      "entries": 3239
+    },
+    {
+      "sha": "3a92fada064af0b927eb050109babc0a423737bb",
+      "tree_sha": "5739be3fbd9ab4f3f5b557d748467c91715e867e",
+      "date": "2026-10-18T23:43:38Z",
+      "entries": 3236
+    },
+    {
+      "sha": "666945a42faee70370b17795b253e6ca5c4a8183",
+      "tree_sha": "40a5f0929a81cf865e596edcef5d6a8624f78843",
+      "date": "2026-10-18T23:34:59Z",
+      "entries": 3225
+    },
+    {
+      "sha": "f6900d719d9b1146855125cd57f78c37b5dc774a",
+      "tree_sha": "134f07ec9316b6c96bf1f60e86b92cef61ff9955",
+      "date": "2026-10-18T23:25:57Z",
+      "entries": 3211
+    },
+    {
+      "sha": "eb6e2667147157f74d72937815cee0230f013c7c",
+      "tree_sha": "a7db1b91c30a4422527baa2587b35a95d65efc51",
+      "date": "2026-10-18T23:10:02Z",
+      "entries": 3170
+    },
+    {
+      "sha": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+      "tree_sha": "5a9f53f3dbaeee148de7dd2de2f67ba53d637652",
+      "date": "2026-10-18T23:08:56Z",
+      "entries": 3168
+    },
+    {
+      "sha": "5f5267ae887a99c29976b26c498c133684990369",
+      "tree_sha": "96e3325561aa9e15cf510cdba2565e988e5984a6",
+      "date": "2026-10-18T22:38:47Z",
+      "entries": 812
+    },
+    {
+      "sha": "17fdc3b73c723a766fa09d9eae4258f5d7a418c5",
+      "tree_sha": "b18ae8264a5ddfc06ea98d165c65c8ad793bd6a2",
+      "date": "2026-10-18T22:27:25Z",
+      "entries": 810
+    },
+    {
+      "sha": "3b0970761a24e4e0cbc4b3a4c38e35a1d298f228",
+      "tree_sha": "8cc0f50cd1a9a09434f345efce40abac0ee58a9b",
+      "date": "2026-10-18T22:15:05Z",
+      "entries": 793
+    },
+    {
+      "sha": "8ea361ea8fc2663f48f865ec6cfd2ddf789e0800",
+      "tree_sha": "abddb1ef79872ad0b6ccc4f3b09233a38759fc04",
+      "date": "2026-10-18T22:07:15Z",
+      "entries": 780
+    },
+    {
+      "sha": "8da79238f34bdb9ce0ffef2b59ebc7d39d96d3f2",
+      "tree_sha": "543cb98180615751493e59003b076dc5b1e94358",
+      "date": "2026-10-18T21:47:47Z",
+      "entries": 765
+    },
+    {
+      "sha": "e8c806f3dfea74b933ed3a960e530629aa10b96c",
+      "tree_sha": "690fb1bb3ac9a312919610e919aad7549cb7890b",
+      "date": "2026-10-18T21:34:31Z",
+      "entries": 736
+    },
+    {
+      "sha": "53b3871a3db781dc382cd9cd27fc2182812a1a24",
+      "tree_sha": "9e4f4010fa399692b8b4ddc01d0d79425be375be",
+      "date": "2026-10-18T21:21:08Z",
+      "entries": 711
+    },
+    {
+      "sha": "7b509756d56e3ea82e181a79371b99104add7141",
+      "tree_sha": "fafed2b87efadbf434628cb78335261ece66e967",
+      "date": "2026-10-18T20:48:25Z",
+      "entries": 678
+    },
+    {
+      "sha": "3edd20a8599226caff991f1547a38b6f9ea262eb",
+      "tree_sha": "3eb361ab36386a747cd70c63e1b1e95079100db1",
+      "date": "2026-10-18T20:39:13Z",
+      "entries": 665
+    },
+    {
+      "sha": "ebd899de4ead04cd452a8b10446f74a19fc2bbcd",
+      "tree_sha": "742a5f2a9a955d085372b7b30e60009013471cf4",
+      "date": "2026-10-18T20:37:47Z",
+      "entries": 663
+    },
+    {
+      "sha": "816d2f19d3cd4a1c2386a7cc84755d132ddcca40",
+      "tree_sha": "d824ba4e87786e4ee500aa9ddd19789cc3e5f4cb",
+      "date": "2026-10-18T20:35:56Z",
+      "entries": 659
+    },
+    {
+      "sha": "c4b929f2d75020188032acbb9c76b3bb14865ca6",
+      "tree_sha": "cc5fb98a56eb055b9f18d43b92566fd85297641f",
+      "date": "2026-10-18T19:48:48Z",
+      "entries": 457
+    },
+    {
+      "sha": "13640175dcad3a6752c175b47240e1ece466cf3b",
+      "tree_sha": "52b6c7ab7df280ff048dd2d44eef1ec8b5faa9f5",
+      "date": "2026-10-18T19:45:45Z",
+      "entries": 456
+    },
+    {
+      "sha": "c1ca029427e09f9ac9fc95a99fd8ca893a9433f5",
+      "tree_sha": "12ad4d81529f3d6c665df42f086c01fe8932100c",
+      "date": "2026-10-18T17:54:10Z",
+      "entries": 420
+    },
+    {
+      "sha": "22229b1d3e79552eb718782920540359d1b31f27",
+      "tree_sha": "451cad6e863623987d2cc86215778410856f44b1",
+      "date": "2026-10-18T17:17:05Z",
+      "entries": 401
+    },
+    {
+      "sha": "b443b3bd08cb1636cfd30426c2be9253e4d94dfe",
+      "tree_sha": "0b4f577e38e565ef8e114b7db5c11bcc16820031",
+      "date": "2026-10-18T16:14:53Z",
+      "entries": 381
+    },
+    {
+      "sha": "bf19e8f4de5b83e6e812df075d7aaa6308b3678c",
+      "tree_sha": "d4d2d2b781234c275b9986b7937ea31ee1da6828",
+      "date": "2026-10-18T16:14:09Z",
+      "entries": 379
+    },
+    {
+      "sha": "ac626745caf17a740293ad3c8e3561109f42146c",
+      "tree_sha": "3267da88f0ecfab4f63d771323ee17a378e409df",
+      "date": "2026-10-18T13:37:15Z",
+      "entries": 352
+    },
+    {
+      "sha": "70aae0743e11750a746c8eb29a234f330b73d367",
+      "tree_sha": "60981331cd9394b52a917602b4260cfac235f296",
+      "date": "2026-10-18T13:36:26Z",
+      "entries": 351
+    },
+    {
+      "sha": "f73dd85d8755ca020c6c33461f098526e22b05c7",
+      "tree_sha": "80f560c45beeafea788dc1d04383f7a4a0456908",
+      "date": "2026-10-18T12:13:06Z",
+      "entries": 321
+    },
+    {
+      "sha": "bb6076daf9bd9485be0a0176e037ce8eaa12233a",
+      "tree_sha": "aeb4c06a6587ba727eff18a401bee8e0031b4d44",
+      "date": "2026-10-18T11:23:46Z",
+      "entries": 318
+    },
+    {
+      "sha": "abf7c2cdac52c63d41424ac92718ffb0a319bf9f",
+      "tree_sha": "0d6799dc9e762d6bb1471205c69349408c184057",
+      "date": "2026-10-18T10:47:12Z",
+      "entries": 293
+    },
+    {
+      "sha": "4b88424ff41e26560e5758eb8fe957a94b0b988e",
+      "tree_sha": "f3e232071b346482977fc587239b694b8f7ad578",
+      "date": "2026-10-18T10:32:31Z",
+      "entries": 278
+    },
+    {
+      "sha": "5dd24cf376a16f6695e6995a2a2c07fd39545921",
+      "tree_sha": "b9a217d9aaa4ae9bb0f01b8b2292ba11a8711471",
+      "date": "2026-10-18T10:31:31Z",
+      "entries": 276
+    },
+    {
+      "sha": "bfc00951726a79b50fb8d75c16479903c9d3290e",
+      "tree_sha": "4e2d4d8058912c91dde24d462051e5a8bc3f9a35",
+      "date": "2026-10-18T09:54:43Z",
+      "entries": 251
+    },
+    {
+      "sha": "64cd00ab221ebc568db01b5eaebeb440d78ddb2e",
+      "tree_sha": "46d554ddb4b0d6a8a024d1e1bc5bb4761d77ec26",
+      "date": "2026-10-18T09:35:48Z",
+      "entries": 250
+    },
+    {
+      "sha": "43e841a3b8967aad968aef7081f3d1a5eb56624a",
+      "tree_sha": "619d29b7fc5c47e84d9c42bda10d5ff54fa0a6d4",
+      "date": "2026-10-18T09:16:14Z",
+      "entries": 244
+    },
+    {
+      "sha": "5d875f8c43b4aa78d9f5b4023d423f4444868d7d",
+      "tree_sha": "d094c2b8dd1d5147977c51475688a4720db3bb4a",
+      "date": "2026-10-18T09:15:01Z",
+      "entries": 243
+    },
+    {
+      "sha": "9e2fe6329442b393ed91e08f5b10f4decc14d405",
+      "tree_sha": "e0cf92b68cf16f2c59ae2e78d7b74b0e197becb1",
+      "date": "2026-10-17T23:03:15Z",
+      "entries": 238
+    },
+    {
+      "sha": "955283a18e958f7c2f81624fd42574006d8d9c6c",
+      "tree_sha": "82da8036289fcecb4764f1d3499f5ce7edfe58ea",
+      "date": "2026-10-17T23:02:47Z",
+      "entries": 237
+    },
+    {
+      "sha": "458db005ab1fb3cbdd0eac98569ceb572836878b",
+      "tree_sha": "dce69a5655fcf9a399b47b7dea81d9ef7cfaca8d",
+      "date": "2026-10-17T22:54:15Z",
+      "entries": 216
+    }
+  ],
+  "detailed_search_summary": {
+    "repository": "Yunbo-max/SPECTRUM",
+    "checked_on": "2026-12-10",
+    "pinned_main": "0b1b827c94ff958c7d71120e29df9477e77c0b66",
+    "since": "2026-10-01T00:00:00Z",
+    "branch_count": 10,
+    "branches": [
+      {
+        "branch": "main",
+        "sha": "0b1b827c94ff958c7d71120e29df9477e77c0b66"
+      },
+      {
+        "branch": "research/iclr2027-paper-learned-ablation-20261107",
+        "sha": "8869097ea3d03852a9c9013e09cf60b01e8c68eb"
+      },
+      {
+        "branch": "research/iclr2027-rebuttal-cases-20261107",
+        "sha": "d033641eee45236477f05cd587bb992ad1a899df"
+      },
+      {
+        "branch": "research/iclr2027-reviewer-cases-20261107",
+        "sha": "6f4d2a050ce6ea66e6d35f1077c94464558f73b7"
+      },
+      {
+        "branch": "research/iclr-rebuttal-stability-20261103",
+        "sha": "f7c4a17c6058330fbbe60dd281b030ac4717f69a"
+      },
+      {
+        "branch": "research/learned-multimodel-multidomain-20261102",
+        "sha": "3346e2aa6a39ea22d1c063bc2bcda2986f630a5f"
+      },
+      {
+        "branch": "research/pi-selfteacher-spectral-20261103",
+        "sha": "388caeb5fdd0bac484516c6cd77ec487bc437e25"
+      },
+      {
+        "branch": "research/round2-harness-20261017",
+        "sha": "d041bf0a6d858654fef8d205902f09f5ea4418db"
+      },
+      {
+        "branch": "research/spectrum-audit-20261107",
+        "sha": "e6f1099c98c9278f2aa0d41d8b2c90bcb0a14588"
+      },
+      {
+        "branch": "research/spectrum-transfer-gap-20261103",
+        "sha": "118d39c31d0181d858110ac3eda9b4297015d667"
+      }
+    ],
+    "unique_commit_snapshots": 285,
+    "main_snapshots": 143,
+    "additional_non_main_snapshots": 142,
+    "errored_snapshots": [],
+    "truncated_snapshots": [],
+    "filename_scope_all_snapshots": [
+      "all .jsonl and .jsonl.<suffix> at every path",
+      "*eval_results.json",
+      "zip/tar/tgz/gz/bz2/xz/7z/zst archives",
+      "raw/predictions/completions/generations/verified named JSON/CSV/TXT/LOG"
+    ],
+    "extended_main_scope": "Rechecked all 143 cached main trees for singular/plural sample, record, completion, prediction, generation, output, verified, eval_results JSON/CSV/TXT/LOG plus JSONL/NDJSON/Parquet/Arrow/Feather/Pickle/PKL/NPZ/NPY and archives; only the existing 1.5B labels.jsonl matched.",
+    "candidate_path_blob_pairs": [
+      {
+        "path": "research/audit/literature_audit_background_raw.json",
+        "sha": "3b703a34d2f45789e465f94e18dd3e14e76226bc",
+        "size": 56774,
+        "first_seen_date": "2026-10-02T08:26:42Z",
+        "example_commit": "5d6400d9ee19f07acc19e6e5e5487f18773699fd",
+        "classification": "bibliographic audit data, not generation records",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/audit/literature_audit_raw.json",
+        "sha": "d25f95c7b947df0f3825b017dd0f2406181d6325",
+        "size": 224242,
+        "first_seen_date": "2026-10-02T08:26:42Z",
+        "example_commit": "5d6400d9ee19f07acc19e6e5e5487f18773699fd",
+        "classification": "bibliographic audit data, not generation records",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "rounds/20261115-complete-results/llm_strategy/labels.jsonl",
+        "sha": "62b8e76da13f8a4ebfda6524469db4b012c1e94d",
+        "size": 38194,
+        "first_seen_date": "2026-11-16T10:45:44Z",
+        "example_commit": "2853e186cd6e432ab64bc94d9b4e8de841cca17e",
+        "classification": "1.5B exploratory strategy labels, not the 7B full sample pool",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/research-state/cd-loop-20261018/research-autopilot-harness-0.4.0-harness.6.zip",
+        "sha": "2dd5e87abf47b898d3180889453ccbe7a6229ea6",
+        "size": 1613939,
+        "first_seen_date": "2026-10-18T13:36:26Z",
+        "example_commit": "70aae0743e11750a746c8eb29a234f330b73d367",
+        "classification": "harness skill/plugin source bundle; all 418 ZIP member names inspected",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/sh02-migration-20261020/base-assets-verified.json",
+        "sha": "cfa0832dffed016d89cf48897e9eba2bffeabfef",
+        "size": 3048,
+        "first_seen_date": "2026-10-20T10:27:32Z",
+        "example_commit": "145850b700c89eb0a2aa220f965bed19737193d5",
+        "classification": "model asset verification metadata, not generated program samples",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/sh02-migration-20261020/ssd-assets-verified.json",
+        "sha": "63d8222b5c177c7200c35aaf26556dffb9c6d567",
+        "size": 3691,
+        "first_seen_date": "2026-10-20T10:27:32Z",
+        "example_commit": "145850b700c89eb0a2aa220f965bed19737193d5",
+        "classification": "model asset verification metadata, not generated program samples",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/ssd-author-comparison-20261019/base-temperature-0.7/repeat-00.jsonl",
+        "sha": "e45bd588afd55e1ea065b8091b335e51492cfc2c",
+        "size": 3245972,
+        "first_seen_date": "2026-10-19T00:49:51Z",
+        "example_commit": "7a4a08fae87385cce735ce0b406812f829464893",
+        "classification": "Qwen3-4B-Instruct-2507 LiveCodeBench generation, not 7B MBPP",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/ssd-author-comparison-20261019/base-temperature-0.7/repeat-01.jsonl",
+        "sha": "70cd06e44687738ce836c609f167395852952d6b",
+        "size": 3100307,
+        "first_seen_date": "2026-10-19T02:10:03Z",
+        "example_commit": "5b08bbb12b97ae8af235b334836ca474f462a475",
+        "classification": "Qwen3-4B-Instruct-2507 LiveCodeBench generation, not 7B MBPP",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/evaluate-raw-command.json",
+        "sha": "f8a6cf2c82d4eeebfba5357b2d2eb00ea0fda155",
+        "size": 468,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/evaluate-raw-exit.json",
+        "sha": "1370b96a7b9a929fda0b758a1f9d7782422c4b20",
+        "size": 144,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/failures/file-limit-attempt1/evaluate-raw-exit.json",
+        "sha": "c88fddfbf4272a5246786b68e7cf56a7e012e7ad",
+        "size": 143,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/failures/file-limit-attempt1/evaluate-raw.log",
+        "sha": "952dba81b2043c975544d5a20c13b16ae8b15d6c",
+        "size": 963,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/generation-engine-raw.jsonl",
+        "sha": "f7840b8992b31d3397de135ecb0d514cd2f81ff6",
+        "size": 726677,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/logs/evaluate-raw.log",
+        "sha": "bfb04207df55829d209af776b92c0587613101cd",
+        "size": 14720,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/raw-eval_results.json",
+        "sha": "06b455eec1601f07330b8c8c259d100b501ab90e",
+        "size": 202343,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/sanitized-eval_results.json",
+        "sha": "483b0c3e4b1768072d1cbbd20bd74efedf01b9da",
+        "size": 193208,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      },
+      {
+        "path": "research/round2-harness-20261017/upstream-evaluation-20261018/sanitizer-helper-diagnostic/eval_results.json",
+        "sha": "c8eda00a11d1d439b477cb2601813854d85c816b",
+        "size": 200470,
+        "first_seen_date": "2026-10-18T23:08:56Z",
+        "example_commit": "153692c2dda87f6dc0858ab4cb44b210d3c28c98",
+        "classification": "historical Qwen2.5-Coder-1.5B greedy evaluation or its execution metadata",
+        "exists_at_current_main_or_harness_head": true
+      }
+    ],
+    "historical_candidates_absent_from_current_main_and_harness_head": [],
+    "archive": {
+      "github_ref": "d041bf0a6d858654fef8d205902f09f5ea4418db",
+      "git_blob_sha": "2dd5e87abf47b898d3180889453ccbe7a6229ea6",
+      "sha256": "0acaf910acdebe134628d32f62af42bd49217e9a3f617faae0cb0524110b3d8a",
+      "bytes": 1613939,
+      "entry_count": 418,
+      "top_directories": [
+        ".codex-plugin",
+        "EDITION.json",
+        "EXPORT_MANIFEST.json",
+        "PLUGIN_CONTENTS.json",
+        "assets",
+        "plugin.json",
+        "skills"
+      ],
+      "candidate_entries": []
+    },
+    "target_7b_raw_records_recovered": false,
+    "limitations": [
+      "Search is of commits reachable from the ten pinned branch heads within the stated date range, not deleted refs, dangling commits, force-pushed unreachable history, inaccessible repositories or external run disks.",
+      "Tree matching is by filenames, not exhaustive content classification of every arbitrarily named JSON/text file.",
+      "The extra singular sample/record/output and columnar suffix scan was applied to all main snapshots; all branch snapshots received the stated common JSONL/raw-result/archive scan.",
+      "No 7B scientific statistics were computed from fixture data or substituted historical model outputs."
+    ],
+    "protocol_evidence": {
+      "historical_1p5b": "https://github.com/Yunbo-max/SPECTRUM/blob/d041bf0a6d858654fef8d205902f09f5ea4418db/research/round2-harness-20261017/upstream-evaluation-20261018/generate-command.json",
+      "historical_4b": "https://github.com/Yunbo-max/SPECTRUM/blob/d041bf0a6d858654fef8d205902f09f5ea4418db/research/round2-harness-20261017/ssd-author-comparison-20261019/base-temperature-0.7/config.json",
+      "strategy_labels_1p5b": "https://github.com/Yunbo-max/SPECTRUM/blob/2853e186cd6e432ab64bc94d9b4e8de841cca17e/rounds/20261115-complete-results/llm_strategy/LLM_STRATEGY_AUDIT.md"
+    }
+  }
+}

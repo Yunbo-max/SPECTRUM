@@ -1,5 +1,15 @@
 # SPECTRUM
 
+## MBPP+ repair and CPU diagnostics — 10 December 2026
+
+[Correction, offline commands and metric definitions](docs/CPU_EVALUATION_REPAIR_ZH.md)
+· [Validation and data recovery status](rounds/20261210-cpu-evaluation-repair/VALIDATION.md)
+
+MBPP+ now requires both base and extra tests to pass and preserves each sample's
+identity. Saved records can also produce correct/incorrect token lengths, token
+efficiency and evidence-based failure categories. Original results are retained;
+the historical 7B measurements still require their raw records for recalculation.
+
 ## Four-domain pilot status — 12 November 2026
 
 [Interim baseline measurements and limitations](docs/FOUR_DOMAIN_PILOT_STATUS_20261112.md)

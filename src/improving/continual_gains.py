@@ -41,6 +41,9 @@ def validate_continual_settings(settings: Mapping[str, Any] | None = None) -> di
         raise ValueError(f'Unknown continual gain settings: {sorted(unknown)}')
     cfg = validate_gain_settings({key: value for key, value in settings.items()
                                   if key in CORE_DEFAULTS})
+    if cfg['parameterization'] != 'spectral':
+        raise ValueError('Continual gain memory uses fixed spectral coordinates; '
+                         'per_module_scalar is a round-local KV-RSD control')
     for key in ('retention_tolerance', 'projection_tolerance'):
         value = settings.get(key, CONTINUAL_DEFAULTS[key])
         if (isinstance(value, bool) or not isinstance(value, (int, float))

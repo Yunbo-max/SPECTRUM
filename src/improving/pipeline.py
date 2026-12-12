@@ -211,6 +211,8 @@ def validate_config(config):
         raise ValueError('Matched fit references require spectral_learned in the same study')
     elif 'gain_learning' in calibration:
         raise ValueError('calibration.gain_learning requires the spectral_learned method')
+    elif 'kl_matching' in calibration:
+        raise ValueError('calibration.kl_matching requires the spectral_learned method')
     train = config.get('train', {})
     validate_full_completion_targets(train, gen)
     target_budget = train.get('target_token_budget')
@@ -643,7 +645,88 @@ def require_predecessor(root, method, round_index, previous_checkpoint, *, train
                          'restore the original checkpoint/receipt rather than restarting from base')
 
 
-def run_experiment(config, *, resume=False, method=None, base_only=False):
+def _reuse_base_evaluation(source_root, root, config, manifest, tasks, evaluation,
+                          generation_settings, seed):
+    """Copy a sealed identical-parent evaluation without executing samples again.
+
+    Used by the opt-in common-parent fork. The source is another experiment root,
+    not a historical endpoint selected by score. Resource files are deliberately
+    not copied: their GPU time was spent by the original branch only.
+    """
+    source_root, root = Path(source_root).resolve(), Path(root).resolve()
+    if source_root == root:
+        raise ValueError('The base evaluation source must be another experiment root')
+    source_manifest = json.loads((source_root / 'manifest.json').read_text())
+    source_config = source_manifest['config']
+    if not manifest.get('local_base_fingerprint'):
+        raise ValueError('Base reuse requires a fingerprinted local native checkpoint')
+    for key in ('local_base_fingerprint', 'implementation_hashes',
+                'evaluation_runtime', 'training_runtime'):
+        if source_manifest.get(key) != manifest.get(key):
+            raise ValueError(f'Base reuse identity mismatch: {key}')
+    if source_config.get('model') != config.get('model'):
+        raise ValueError('Base reuse model settings differ')
+    if source_config.get('evaluation', {}) != config.get('evaluation', {}):
+        raise ValueError('Base reuse evaluation settings differ')
+    source_gen = source_config.get('generation', {})
+    source_eval_gen = {key: value for key, value in source_gen.items()
+                       if key not in {'train_samples', 'eval_samples'}}
+    source_eval_gen['samples'] = source_gen.get('eval_samples', 64)
+    if source_eval_gen != generation_settings or int(source_config.get('seed', 42)) != seed:
+        raise ValueError('Base reuse decoder, sample count or seed differs')
+    source_tasks = read_jsonl(source_root / 'tasks' / 'eval.jsonl')
+    if stable_hash(source_tasks) != stable_hash(tasks):
+        raise ValueError('Base reuse evaluation tasks or ordering differ')
+    source_base = source_root / 'base'
+    source_done = source_base / 'complete.json'
+    source_path = source_base / 'evaluation.jsonl'
+    state = json.loads(source_done.read_text())
+    if state.get('integrity_schema') != 2 or not isinstance(state.get('files'), dict):
+        raise ValueError('Base reuse needs a sealed schema-2 result; no automatic reverification')
+    expected_identity = stable_hash([
+        config['model'], state.get('resolved_revision'), manifest['local_base_fingerprint']])
+    if state.get('model_identity') != expected_identity:
+        raise ValueError('Base reuse receipt is not from this native parent')
+    # The schema check prevents the legacy reevaluation branch in this helper.
+    _validate_base_outputs(source_done, source_path, tasks, evaluation,
+                           generation_settings['samples'], seed)
+    budget_name = 'evaluation.jsonl.budget.json'
+    if budget_name not in state['files']:
+        raise ValueError('Base reuse requires the sealed generation budget and protocol')
+    budget = json.loads((source_base / budget_name).read_text())
+    protocol = budget.get('protocol', {})
+    if (protocol.get('model_identity') != expected_identity
+            or protocol.get('settings') != generation_settings
+            or protocol.get('seed') != seed or protocol.get('method') != 'base'
+            or protocol.get('round') != 0 or protocol.get('stage') != 'evaluation'
+            or budget.get('tasks') != len(tasks)
+            or budget.get('samples') != len(tasks) * generation_settings['samples']):
+        raise ValueError('Base reuse generation protocol is inconsistent with the common parent')
+    destination = root / 'base'
+    if destination.exists():
+        raise ValueError('Cannot replace a partial or existing base evaluation; resume its own work')
+    staged = Path(tempfile.mkdtemp(prefix='.base-reuse-', dir=root))
+    try:
+        for name, digest in state['files'].items():
+            shutil.copyfile(source_base / name, staged / name)
+            if file_sha(staged / name) != digest:
+                raise ValueError('Base source changed while copying its sealed outputs')
+        atomic_json(staged / 'complete.json', state)
+        atomic_json(staged / 'reuse.json', {
+            'schema_version': 1, 'source_root': str(source_root),
+            'source_manifest_sha256': file_sha(source_root / 'manifest.json'),
+            'source_complete_sha256': file_sha(source_done),
+            'model_identity': expected_identity,
+            'files': state['files'], 'generation_repeated': False,
+            'verification_repeated': False, 'source_resource_times_copied': False,
+        })
+        os.replace(staged, destination)
+    finally:
+        if staged.exists():
+            shutil.rmtree(staged)
+
+
+def run_experiment(config, *, resume=False, method=None, base_only=False, base_source=None):
     if base_only and method is not None:
         raise ValueError('base_only cannot select a training method')
     validate_config(config)
@@ -732,6 +815,10 @@ def run_experiment(config, *, resume=False, method=None, base_only=False):
     base_path = root / 'base' / 'evaluation.jsonl'
     # Base evaluated once; the same completions form the reference for every arm.
     base_done = root / 'base' / 'complete.json'
+    if base_source is not None and not base_done.exists() and not base_path.parent.exists():
+        _reuse_base_evaluation(
+            base_source, root, config, json.loads(manifest_path.read_text()),
+            splits['eval'], evaluation, eval_gen, seed)
     if not base_done.exists():
         with record_stage(base_path.parent, 'model_loading'):
             model, tokenizer = load_model(config['model'])
@@ -808,25 +895,43 @@ def run_experiment(config, *, resume=False, method=None, base_only=False):
                         model, tokenizer, splits['calibration'], splits['train'], cal, gen,
                         directory, identity, seed=seed, round_index=round_index, resume=resume)
                     selected_identity = gain_audit['selected_identity']
+                    direct_scalar = cal.get('gain_learning', {}).get('parameterization') == 'per_module_scalar'
+                    calibration_file = gain_provenance.get('calibration_file', 'calibration.pt')
                     atomic_json(directory / 'calibration_provenance.json', {
-                        'mode': 'reestimated_fit_reference_learned_gains',
+                        'mode': ('direct_per_module_scalar_reference_fit' if direct_scalar else
+                                 'reestimated_fit_reference_learned_gains'),
                         'calibration_round': round_index, 'calibration_model_identity': identity,
                         'student_model_identity': identity, 'method': method, 'seed': seed,
-                        'calibration_path': str((directory / 'calibration.pt').relative_to(root)),
+                        'calibration_path': str((directory / calibration_file).relative_to(root)),
                         'calibration_sha256': gain_provenance['calibration_sha256'],
+                        'target_metadata_sha256': gain_provenance.get('target_metadata_sha256'),
+                        'geometry_kind': gain_provenance.get('geometry_kind', 'reference_covariance'),
+                        'gain_parameterization': ('per_module_scalar' if direct_scalar else 'spectral'),
+                        'covariance_computed': not direct_scalar,
                         'calibration_task_ids': gain_provenance['fit_task_ids'],
                         'guard_task_ids': gain_provenance['guard_task_ids'],
                         'reference_policy': gain_provenance['reference_policy'],
                         'tau': None, 'tau_mode': None, 'tau_decay': None,
-                        'operator_source': 'current_round_full_spectrum_gain_fit',
+                        'operator_source': ('current_round_direct_scalar_gain_fit' if direct_scalar else
+                                            'current_round_full_spectrum_gain_fit'),
                         'operator_sha256': gain_provenance['operator_sha256'],
                         'selected_identity': selected_identity,
                         'gain_provenance_file': 'gain_provenance.json',
                         'intervention_lifetime': gain_provenance['intervention_lifetime'],
                     })
-                    atomic_json(directory / 'operator_diagnostics.json', _operator_diagnostics(
+                    operator_diagnostics = _operator_diagnostics(
                         model, operators, covariances, method, cal, round_index=round_index,
-                        folding_applied=not selected_identity))
+                        folding_applied=not selected_identity)
+                    for diagnostics in operator_diagnostics.values():
+                        diagnostics['gain_parameterization'] = ('per_module_scalar' if direct_scalar else 'spectral')
+                        diagnostics['geometry_kind'] = gain_provenance.get('geometry_kind', 'reference_covariance')
+                        if 'kl_matching' in gain_audit:
+                            diagnostics['output_kl_matched'] = gain_audit['kl_matching'].get('matched') is True
+                            diagnostics['output_kl_target'] = gain_audit['kl_matching'].get('target_kl')
+                    atomic_json(directory / 'operator_diagnostics.json', operator_diagnostics)
+                    if cal.get('kl_matching') is not None and gain_audit.get('kl_matching', {}).get('matched') is not True:
+                        raise ValueError('Actual probe-KL matching failed; receipts retained and this matched branch '
+                                         'stops before generation or SFT')
                 elif method not in {'plain', 'ssd'}:
                     reestimate = cal.get('reestimate_each_round', True)
                     calibration_path = (directory if reestimate else root / method / 'round_1') / 'calibration.pt'

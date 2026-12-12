@@ -1,5 +1,6 @@
 """Identity, information-flow and resume contracts for the learned-gain arm."""
 from copy import deepcopy
+import json
 from pathlib import Path
 
 import pytest
@@ -309,4 +310,153 @@ def test_lost_operator_cache_cannot_be_replaced_after_policy_commit(tmp_path, co
             None, Tokenizer(), [task(f"calibration/{i}") for i in range(3)],
             [task("train/0")], calibration(), {"max_prompt_tokens": 32}, tmp_path,
             "native-checkpoint", seed=3, round_index=1, resume=True)
+
+
+@pytest.mark.parametrize('matching_result,source_binding', [
+    (None, None), (True, None), (False, None), (True, 'valid'),
+    (True, 'wrong_operator'), (True, 'wrong_kl'),
+])
+def test_direct_scalar_round_binds_real_targets_and_final_matched_policy(
+        tmp_path, monkeypatch, matching_result, source_binding):
+    import improving.learned_gains as core
+    import improving.pipeline as main
+    import improving.spectral as spectral
+    tokenizer = Tokenizer()
+    anchors = [task(f'calibration/{i}') for i in range(3)]
+    train = [task('train/0')]
+    config = calibration()
+    config['gain_learning']['parameterization'] = 'per_module_scalar'
+    if matching_result is not None:
+        config['kl_matching'] = {'target_kl': .001}
+    if source_binding is not None:
+        expected = main._operator_fingerprints({'k_proj': torch.eye(2, dtype=torch.float64) * .8})
+        config['kl_matching']['expected_source_operator_sha256'] = (
+            {'k_proj': '0' * 64} if source_binding == 'wrong_operator' else expected)
+        config['kl_matching']['expected_source_selected_kl'] = .005 if source_binding == 'wrong_kl' else .004
+    model = torch.nn.Module()
+    model.k_proj = torch.nn.Linear(3, 2)
+    calls = {'fit': 0, 'match': 0}
+    native = {'fit_nll': 1., 'guard_nll': 1., 'probe_kl': {'mean': 0., 'tokens': 2}}
+    fitted = {'fit_nll': .8, 'guard_nll': .8, 'probe_kl': {'mean': .004, 'tokens': 2}}
+
+    def forbidden_covariance(*args, **kwargs):
+        pytest.fail('Direct scalar must never call reference covariance calibration')
+
+    def fake_generate(model, tok, tasks, path, settings, **kwargs):
+        if Path(path).exists():
+            return read_jsonl(path)
+        rows = [record(row, tok) for row in tasks]
+        write_jsonl(path, rows)
+        return rows
+
+    def fake_fit(model, fit_batches, guard_batches, probe_batches, records, settings):
+        calls['fit'] += 1
+        assert settings['parameterization'] == 'per_module_scalar'
+        assert records['k_proj']['output_dimension'] == 2
+        assert records['k_proj']['input_dimension'] == 3
+        assert 'covariance' not in records['k_proj']
+        return {'k_proj': torch.eye(2, dtype=torch.float64) * .8}, {
+            'selected_identity': False, 'fallback_reason': None,
+            'parameterization': 'per_module_scalar',
+            'native': native, 'selected': fitted, 'folded_candidate': fitted,
+            'modules': {'k_proj': {'dimension': 2, 'gain_parameters': 1,
+                                   'selected_gains': [.8, .8], 'candidate_gains': [.8, .8],
+                                   'candidate_scalar': .8, 'selected_scalar': .8}}}
+
+    def fake_match(model, fit_batches, guard_batches, probe_batches, operators,
+                   *, target_kl, settings, search_settings):
+        calls['match'] += 1
+        assert operators['k_proj'][0, 0] == .8
+        assert target_kl == .001 and search_settings['relative_tolerance'] == .02
+        selected = {'fit_nll': .9, 'guard_nll': .9, 'probe_kl': {'mean': .001, 'tokens': 2}}
+        return {'k_proj': torch.eye(2, dtype=torch.float64) * (.9 if matching_result else 1.)}, {
+            'matched': matching_result, 'selected_identity': not matching_result,
+            'selected_scale': .5 if matching_result else 0.,
+            'fallback_reason': None if matching_result else 'no_kl_match_in_finite_search',
+            'native': native, 'selected': selected if matching_result else native,
+            'folded_candidate': selected if matching_result else None}
+
+    monkeypatch.setattr(main, '_calibrate', forbidden_covariance)
+    monkeypatch.setattr(spectral, 'target_modules', lambda model, layers=None: ['k_proj'])
+    monkeypatch.setattr(pipeline, 'generate_to_file', fake_generate)
+    monkeypatch.setattr(core, 'fit_learned_operators', fake_fit)
+    monkeypatch.setattr(core, 'match_operator_kl', fake_match)
+    args = (model, tokenizer, anchors, train, config, {'max_prompt_tokens': 32},
+            tmp_path, 'native-fixture')
+    if source_binding in {'wrong_operator', 'wrong_kl'}:
+        with pytest.raises(ValueError, match='source identity mismatch'):
+            pipeline.calibrate_learned_round(*args, seed=3, round_index=1, resume=False)
+        assert calls == {'fit': 1, 'match': 0}
+        failed = json.loads((tmp_path / 'gain_kl_matching_failure.json').read_text())
+        assert failed['status'] == 'failed' and failed['matched'] is False
+        assert failed['source_check']['status'] == 'failed'
+        assert failed['unmatched']['selected']['probe_kl']['mean'] == .004
+        assert not (tmp_path / 'learned_operators.pt').exists()
+        resources = json.loads((tmp_path / 'gain_kl_matching.resources.json').read_text())
+        assert resources['status'] == 'failed'
+        return
+    first = pipeline.calibrate_learned_round(*args, seed=3, round_index=1, resume=False)
+    second = pipeline.calibrate_learned_round(*args, seed=3, round_index=1, resume=True)
+    assert calls == {'fit': 1, 'match': int(matching_result is not None)}
+    assert not (tmp_path / 'calibration.pt').exists()
+    receipt = json.loads((tmp_path / 'scalar_targets.json').read_text())
+    assert receipt['covariance_computed'] is False
+    assert receipt['metadata']['model_identity'] == 'native-fixture'
+    assert first[3]['calibration_file'] == 'scalar_targets.json'
+    assert first[3]['calibration_sha256'] is None
+    assert first[3]['target_metadata_sha256']
+    assert first[2:] == second[2:]
+    if matching_result is not None:
+        assert (tmp_path / 'gain_kl_matching.resources.json').exists()
+        audit = first[2]
+        assert audit['unmatched']['modules']['k_proj']['selected_scalar'] == .8
+        assert audit['kl_matching']['matched'] is matching_result
+        expected = .9 if matching_result else 1.
+        assert audit['modules']['k_proj']['selected_gains'] == [expected, expected]
+        assert audit['modules']['k_proj']['selected_scalar'] == expected
+        assert audit['selected_identity'] is (not matching_result)
+
+    monkeypatch.setattr(core, 'fit_learned_operators', forbidden_covariance)
+    monkeypatch.setattr(pipeline, 'generate_to_file', forbidden_covariance)
+    monkeypatch.setattr(core, 'match_operator_kl', forbidden_covariance)
+    saved_args = (tmp_path, 'native-fixture', config, anchors, train)
+    pipeline.validate_saved_learned_round(*saved_args, seed=3, round_index=1)
+    if matching_result is not None:
+        check_path = tmp_path / 'gain_kl_matching_source_check.json'
+        original_check = check_path.read_bytes()
+        check_path.write_text('{"status":"tampered"}')
+        with pytest.raises(ValueError, match='source receipt integrity'):
+            pipeline.validate_saved_learned_round(*saved_args, seed=3, round_index=1)
+        check_path.write_bytes(original_check)
+    changed = deepcopy(config)
+    changed['kl_matching'] = {'target_kl': .002}
+    with pytest.raises(ValueError, match='integrity'):
+        pipeline.validate_saved_learned_round(tmp_path, 'native-fixture', changed,
+                                              anchors, train, seed=3, round_index=1)
+    target = tmp_path / 'scalar_targets.json'
+    original = target.read_bytes()
+    target.unlink()
+    with pytest.raises(ValueError, match='missing scalar_targets'):
+        pipeline.validate_saved_learned_round(*saved_args, seed=3, round_index=1)
+    target.write_bytes(original)
+    receipt['modules']['k_proj']['output_dimension'] = 3
+    target.write_text(json.dumps(receipt))
+    with pytest.raises(ValueError, match='integrity'):
+        pipeline.validate_saved_learned_round(*saved_args, seed=3, round_index=1)
+
+
+def test_direct_scalar_cache_rejects_nonscalar_operators_even_when_rehashed(tmp_path):
+    from improving.pipeline import _operator_fingerprints
+    records = {'k_proj': {'geometry_kind': 'none_direct_scalar', 'output_dimension': 2}}
+    protocol = {'core_settings': {'parameterization': 'per_module_scalar'}}
+    operators = {'k_proj': torch.eye(2, dtype=torch.float64) * .8}
+    audit = {'selected_identity': False}
+    path = tmp_path / 'learned_operators.pt'
+    pipeline._save_artifact(path, protocol, operators, audit)
+    stored = torch.load(path, weights_only=True)
+    stored['operators']['k_proj'][1, 1] = .9
+    stored['operator_sha256'] = _operator_fingerprints(stored['operators'])
+    torch.save(stored, path)
+    with pytest.raises(ValueError, match='nonscalar'):
+        pipeline._load_artifact(path, protocol, records, .1)
 

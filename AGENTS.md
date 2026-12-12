@@ -1,5 +1,26 @@
 # SPECTRUM current agent entry
 
+## KV-RSD targeted code update — 12 December 2026
+
+The owner requested the targeted experiment code first and a paper revision
+after results. Read [the current code guide](docs/KV_RSD_TARGETED_CONTROLS_ZH.md)
+and [delivery record](rounds/20261212-kv-rsd-targeted-controls/README.md).
+
+- Direct per-module scalar fitting is distinct from historical vector-fit-then-mean
+  isotropic fitting. The scalar branch does not compute reference geometry.
+- The new 7B fork uses one explicitly supplied native parent and three one-round
+  branches. The actual parent round must be supplied; an available R10 checkpoint
+  can define an R10-to-R11 fork when earlier checkpoints were pruned.
+- Keep selected-policy diagnostics, source-bound KL matching, failed matches,
+  generated-data SFT and native evaluations explicit. A failed match stops that
+  matching branch before generation/SFT.
+- CPU software checks and published-metric analysis have actually been run for
+  this update. This status supersedes older source-only delivery descriptions for
+  these new files; it does not claim that new 7B model experiments were run.
+- Existing correctness labels, historical result roots and the current paper
+  remain intact. New studies use new roots and pinned source. Publish with
+  expected-head and exact readback checks.
+
 ## Rebuttal writing decision — 12 November 2026
 
 The owner selected writing from the available evidence rather than automatically

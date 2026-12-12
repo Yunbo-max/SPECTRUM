@@ -19,6 +19,9 @@ EXACT_NAMES = {
     'operator_probe_binding.json', 'reference_transfer_nll.json', 'report.json',
     'transfer_complete.json', 'decoder_complete.json', 'interpolation_complete.json',
     'annotation_status.json', 'semantic_summary.json',
+    'scalar_targets.json', 'gain_kl_matching_source_check.json',
+    'gain_kl_matching_failure.json', 'fork_plan.json', 'matched_plan.json',
+    'fork_status.json', 'reuse.json',
 }
 
 

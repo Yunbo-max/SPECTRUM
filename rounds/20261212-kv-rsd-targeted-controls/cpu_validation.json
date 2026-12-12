@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-12",
+  "base_commit": "0b1b827c94ff958c7d71120e29df9477e77c0b66",
+  "scope": "CPU software validation and analysis of existing metrics; no new scientific model experiment",
+  "runtime": {
+    "python": "3.12.16",
+    "device": "cpu",
+    "packages": {
+      "torch": "2.7.1+cpu",
+      "transformers": "4.51.3",
+      "peft": "0.15.2",
+      "accelerate": "1.6.0",
+      "pytest": "8.4.2",
+      "numpy": "2.3.5"
+    }
+  },
+  "pytest": {
+    "tests": 249,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "passed": 249,
+    "reported_seconds": 19.2,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    },
+    "test_files": [
+      "tests/test_learned_gains.py",
+      "tests/test_gain_pipeline.py",
+      "tests/test_direct_scalar_and_kl_match.py",
+      "tests/test_kv_rsd_fork.py",
+      "tests/test_kv_rsd_audit.py",
+      "tests/test_kv_rsd_base_reuse.py",
+      "tests/test_pipeline.py",
+      "tests/test_generation.py",
+      "tests/test_spectral.py",
+      "tests/test_full_completion_targets.py",
+      "tests/test_calibration.py",
+      "tests/test_continual_gains.py"
+    ],
+    "junit_sha256": "11836c0900227d647303a81267bfab8d4a5722317f4bc12f79c74ed6ffa8a386"
+  },
+  "source_sha256": {
+    "src/improving/learned_gains.py": "b516fd1ddba8fa7cc2d96df27eab02d965be4470354ea9ded7b66d016627ba6b",
+    "src/improving/gain_pipeline.py": "3f5f977adc36dc390f0b50354461a48c5a8f532b88be6a0eb22ae9944fef899b",
+    "src/improving/pipeline.py": "f596bc8aa2557dd99db7fa7724a98dc5440d243e89484e833e62146b00f4f62c",
+    "src/improving/continual_gains.py": "60d387e379bc32dde438b785ca85dd3c3ff44898bbbd043e63f644b6ee9f6ac3",
+    "src/improving/kv_rsd_fork.py": "fd96bcf399429f6d239f7a516fbbc1fd5bd978de289d4923ca09c22d0cf4d666",
+    "src/improving/kv_rsd_audit.py": "9780640edd2e4cf97be21af97dd7fb342542b0d5a30fc20a4f36d98cb061f867",
+    "scripts/run_kv_rsd_fork.py": "07a6e696063419cb32b2108f4307bfef960f48d2a317cf0938e0f541acfd04ab",
+    "scripts/analyze_kv_rsd_audit.py": "97d026349aced9428f4d3a3936924832d2eb81304f3db13ada867b7a2d748b03",
+    "scripts/export_kv_rsd_program_audit.py": "8cb6fe64db9bce7c781b2dbe902fb7790feebf95b3aeaf44c50b56fe7772c445",
+    "scripts/collect_learned_gains.py": "60b8e27b45751f78c347a9f91b96482b808da78033b08cb4ed32db443dd2b7ea",
+    "configs/kv_rsd_fork/common_parent_7b.yaml": "2fdf792102e08d2dfd2623c2852654efe13c354234c8b03349092f0994a9d65e"
+  },
+  "test_sha256": {
+    "tests/test_learned_gains.py": "569ea1385243c3d6a49edf7b3b07039c9552633d778bc2466df772ac0eeb5b12",
+    "tests/test_gain_pipeline.py": "ad10d46ae5a644d516bcb8a21a51cf323e14146e3417ecc40f61eec150b837ff",
+    "tests/test_direct_scalar_and_kl_match.py": "63ef11681a6a2607de52b73e0b6dfa6ce1ecef4cfc02e0e1b98afc3092c32224",
+    "tests/test_kv_rsd_fork.py": "37d5632fe02641ff434d99394f2d5bc0a9952f58c226d9750ad4d59e0a52698e",
+    "tests/test_kv_rsd_audit.py": "399bcafed184e8d8208f0a8ec77253d19649fadf559b97dadb6cc553ee08d7a1",
+    "tests/test_kv_rsd_base_reuse.py": "e1399ae4020d838203e47e8d0cd327d37a7e7ee618d16a857926a7599fa8dd3d",
+    "tests/test_pipeline.py": "1e9739b8cda64b5dbe47d40c5f6c81b60abf60a4140eee295ef54fcf4740b0a7",
+    "tests/test_generation.py": "7e97872105e0e68818258b446f9856e3f8e2491ac7ec879643145ce61996ef3f",
+    "tests/test_spectral.py": "575985a2a2301d1f0231247aab392d1be5d1bfe69ffd942e42c117c3f0ed4598",
+    "tests/test_full_completion_targets.py": "79b55e45e965875bc2390d32e31dc56c309e7b01f2402d418201c5eddb2203fb",
+    "tests/test_calibration.py": "2a372dbd42f0113e4410a0220bcd014637f2d53c3fcffa0c6e586c9060dcccdd",
+    "tests/test_continual_gains.py": "50e992722ca649466c4647a74a48f5a789fb9c2eafd363344586d20fa6774abf"
+  },
+  "published_metrics_inputs_sha256": {
+    "rounds/20261115-complete-results/sevenb_fresh/c37_plain_round_10.metrics.json": "95be9ed17816d3bcb3f97099c8c46d5af5a39180ddd92814ee15edabdb627068",
+    "rounds/20261115-complete-results/learned_artifacts/learned_7b_round_10.metrics.json": "40d831e122c7ec22f99e2628cbc37971c70d43257e6814bb86344a2a81e88c06"
+  },
+  "published_metrics_analysis_sha256": {
+    "audit_summary.json": "91404838fd8580b98e67a4d28e7aad1ed9b365b3d7de134bd40e22968b9c4c4a",
+    "budget_identity_decomposition.csv": "e6e0ebad45e123d30aac3968bf12ab4e2c06c0fa39add2bf926246ad2aded677",
+    "class_frame.csv": "2bd6f0cdc3dc4181acd07b2864f32e3d4532967c16d61b5334088c24bae3f2af",
+    "eight_cell_census.csv": "a36a253d8376d70fee2a921e375268a13bfb34ff6a29a9fc26d9d6433cdd081f",
+    "focal_class_manifest.csv": "1852e794c929003003feb849ec85b54aa5423b57ee66584774911da9024c0804",
+    "frozen_manifest_compatibility.json": "1bf7e44381a8d109f50f6c1c45f5ffa7070a0d12fb79d81c89232058fef67a76",
+    "task_budget_identity_decomposition.csv": "c058410ac553ec3d02c380c86825a44c95b24894af7bb5b02029ea9e3a35f959",
+    "task_census.csv": "f74bebc7783b46717650df1c11cce22bf15cc62021b59d257faa11b46d743276",
+    "task_manifest.csv": "b53f13ed53fac52825144c9478607fd535e28e12279086f02257fbab91a58b50"
+  },
+  "frozen_sampling_compatibility": {
+    "frozen_tasks": 40,
+    "frozen_classes": 135,
+    "task_manifest_all_fields_and_order_match": true,
+    "focal_manifest_all_selection_fields_and_order_match": true,
+    "changed_metadata_only": [
+      "program_source_status: awaiting_original_jsonl"
+    ],
+    "seed": 20261212,
+    "replacement_samples_selected": false
+  },
+  "new_model_experiments_run": false,
+  "historical_correctness_reevaluated": false,
+  "human_semantic_labels_assigned": false
+}

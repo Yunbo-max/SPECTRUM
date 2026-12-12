@@ -380,6 +380,7 @@ def test_invalid_or_unbound_limits_fail_before_any_forward(limits):
     {'projection_max_cycles': 0}, {'projection_max_cycles': True},
     {'projection_tolerance': -1.}, {'projection_tolerance': float('inf')},
     {'retention_tolerance': -1.}, {'retention_tolerance': True}, {'unknown': 1},
+    {'parameterization': 'per_module_scalar'},
 ])
 def test_invalid_continual_settings(settings):
     with pytest.raises(ValueError):

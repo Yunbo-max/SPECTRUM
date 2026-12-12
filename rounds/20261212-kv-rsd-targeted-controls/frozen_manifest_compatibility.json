@@ -1,0 +1,11 @@
+{
+  "frozen_tasks": 40,
+  "frozen_classes": 135,
+  "task_manifest_all_fields_and_order_match": true,
+  "focal_manifest_all_selection_fields_and_order_match": true,
+  "changed_metadata_only": [
+    "program_source_status: awaiting_original_jsonl"
+  ],
+  "seed": 20261212,
+  "replacement_samples_selected": false
+}

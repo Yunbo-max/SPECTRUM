@@ -1,5 +1,22 @@
 # SPECTRUM
 
+## KV-RSD targeted controls and CPU audits — 12 December 2026
+
+[**Chinese commands and experiment settings**](docs/KV_RSD_TARGETED_CONTROLS_ZH.md)
+· [Common-parent 7B protocol](configs/kv_rsd_fork/README.md)
+· [Delivery and CPU validation](rounds/20261212-kv-rsd-targeted-controls/README.md)
+
+This update adds directly optimized per-module scalar gains, a one-round
+Native / Reference + Learned / Direct Scalar comparison from the same native
+checkpoint, and an optional measured-KL matching branch. It also adds CPU tools
+for selected-operator diagnostics, cross-pool structural counts and fixed-sample
+program-audit exports. The existing vector-fit-then-mean isotropic construction
+and historical experiment catalogs retain their definitions.
+
+CPU software checks and analysis of the published R10 metrics have been run.
+New 7B fitting, generation and SFT are separate explicit run commands. The paper
+will be updated after the new results are available.
+
 ## Four-domain pilot status — 12 November 2026
 
 [Interim baseline measurements and limitations](docs/FOUR_DOMAIN_PILOT_STATUS_20261112.md)

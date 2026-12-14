@@ -199,6 +199,11 @@ def validate_config(config):
         if (isinstance(gamma, bool) or not isinstance(gamma, (int, float))
                 or not math.isfinite(gamma) or gamma <= 0):
             raise ValueError('calibration.tau_gamma must be positive')
+    if 'scalar_projection' in calibration and (
+            calibration['scalar_projection'] not in ('k_proj','v_proj')
+            or methods != ['spectral_learned']
+            or calibration.get('gain_learning', {}).get('parameterization') != 'per_module_scalar'):
+        raise ValueError('scalar_projection requires a direct scalar K or V arm')
     if 'spectral_learned' in methods:
         from .gain_pipeline import split_gain_settings
         _, integration = split_gain_settings(calibration)
@@ -670,7 +675,7 @@ def _reuse_base_evaluation(source_root, root, config, manifest, tasks, evaluatio
         raise ValueError('Base reuse evaluation settings differ')
     source_gen = source_config.get('generation', {})
     source_eval_gen = {key: value for key, value in source_gen.items()
-                       if key not in {'train_samples', 'eval_samples'}}
+                       if key not in {'train_samples', 'eval_samples', 'training_decoder_overrides'}}
     source_eval_gen['samples'] = source_gen.get('eval_samples', 64)
     if source_eval_gen != generation_settings or int(source_config.get('seed', 42)) != seed:
         raise ValueError('Base reuse decoder, sample count or seed differs')
@@ -802,7 +807,7 @@ def run_experiment(config, *, resume=False, method=None, base_only=False, base_s
         if not snapshot.exists():
             write_jsonl(snapshot, rows)
     gen = config.get('generation', {})
-    eval_gen = {k: v for k, v in gen.items() if k not in {'train_samples', 'eval_samples'}}
+    eval_gen = {k: v for k, v in gen.items() if k not in {'train_samples', 'eval_samples', 'training_decoder_overrides'}}
     eval_gen['samples'] = gen.get('eval_samples', 64)
     train_gen = {**eval_gen, 'samples': gen.get('train_samples', 1)}
     cal = config.get('calibration', {})

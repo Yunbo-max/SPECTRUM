@@ -193,7 +193,9 @@ def _bind_json(path, value):
 def _scalar_targets(model, calibration_settings, model_identity):
     """Describe actual native targets; no reference gradient or fake geometry."""
     from .spectral import _native_linear, target_modules
-    names = target_modules(model, layers=calibration_settings.get('layers'))
+    projection = calibration_settings.get('scalar_projection')
+    names = target_modules(model, layers=calibration_settings.get('layers'),
+                           **({'projections': [projection]} if projection else {}))
     modules = {}
     for name in names:
         module = _native_linear(model, name)
@@ -213,6 +215,9 @@ def _scalar_targets(model, calibration_settings, model_identity):
 
 def _load_scalar_targets(path, model_identity, calibration_settings):
     value = json.loads(Path(path).read_text())
+    projection = calibration_settings.get('scalar_projection')
+    if projection and any(not name.endswith('.' + projection) for name in value['modules']):
+        raise ValueError('Scalar projection mismatch')
     expected_metadata = {'model_identity': model_identity,
                          'requested_layers': calibration_settings.get('layers'),
                          'location': 'native_linear_output_pre_rope_pre_normalization',

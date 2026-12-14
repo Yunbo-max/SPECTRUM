@@ -22,6 +22,7 @@ from .utils import atomic_json, stable_hash
 
 
 ARMS = ("native", "vector", "scalar")
+MECHANISM = ("native", "scalar", "key", "value", "vector", "random", "temperature")
 COUNTS = {"train": 291, "calibration": 50, "validation": 30, "eval": 500}
 PROTOCOL = "kv-rsd-common-parent-one-round-v1"
 REPO = Path(__file__).resolve().parents[2]
@@ -71,7 +72,7 @@ def _checkpoint(path):
 
 def _source_files():
     paths = list((REPO / "src/improving").glob("*.py"))
-    paths += [REPO / "scripts/run_kv_rsd_fork.py"]
+    paths += [REPO / "scripts" / file for file in ("run_kv_rsd_fork.py", "kv_mechanism.py", "kv_fixed_probes.py", "kv_transition_audit.py")]
     return {str(p.relative_to(REPO)): _sha(p) for p in sorted(paths)}
 
 
@@ -147,8 +148,8 @@ def _data_files(config, data_root):
 
 
 def prepare_plan(parent_checkpoint, output_root, *, parent_round=9,
-                 protocol_path=DEFAULT_PROTOCOL, data_root=None, reuse=False):
-    """Write only configs/receipts.  All three experiment roots remain empty."""
+                 protocol_path=DEFAULT_PROTOCOL, data_root=None, reuse=False, mechanism_seed=None):
+    """Write only configs/receipts.  Experiment roots remain empty."""
     if type(parent_round) is not int or parent_round < 0:
         raise ValueError("parent_round must be a nonnegative integer")
     parent_path, root, protocol_path = map(_path, (parent_checkpoint, output_root, protocol_path))
@@ -156,11 +157,24 @@ def prepare_plan(parent_checkpoint, output_root, *, parent_round=9,
         raise ValueError("The new study root and parent checkpoint must be separate")
     config = yaml.safe_load(protocol_path.read_text(encoding="utf-8"))
     _validate_protocol(config)
+    small = mechanism_seed is not None
+    if small:
+        if parent_round != 0 or mechanism_seed not in (43, 44, 45) or config["data_seed"] != 42:
+            raise ValueError("Mechanism study requires fresh R0, split 42 and seed 43/44/45")
+        config["seed"] = mechanism_seed
+        config["generation"].update(eval_samples=32, max_new_tokens=512,
+                                    max_prompt_tokens=1024, sequence_batch_size=64)
+        config["train"]["max_length"] = 1536
+        config["evaluation"].update(ks=[1,4,8,16,32], correct_budgets=[4,8,16,32],
+                                    backend="bwrap", allow_unsafe_local=False)
     parent = _checkpoint(parent_path)
     model_config = _load(parent_path / "config.json")
     if any(model_config.get(k) != v for k, v in {
-            "model_type": "qwen2", "hidden_size": 3584, "num_hidden_layers": 28}.items()):
-        raise ValueError("This protocol requires the Qwen2.5-Coder-7B native architecture")
+            "model_type": "qwen2", "hidden_size": (1536 if small else 3584), "num_hidden_layers": 28}.items()):
+        raise ValueError("This protocol requires the selected Qwen2.5-Coder architecture (1.5B mechanism or original 7B)")
+    if small and any(model_config.get(k) != v for k,v in
+                     {"num_attention_heads":12, "num_key_value_heads":2}.items()):
+        raise ValueError("Unexpected 1.5B attention layout")
     parent.update({"round": parent_round, "child_round": parent_round + 1,
                    "role": "user_supplied_native_checkpoint"})
     data = _data_files(config, data_root)
@@ -168,15 +182,21 @@ def prepare_plan(parent_checkpoint, output_root, *, parent_round=9,
                    "data": {key: row["path"] for key, row in data.items()}})
     config["model"].update({"name": str(parent_path), "revision": None})
     arms = {}
-    for arm in ARMS:
+    for arm in (MECHANISM if small else ARMS):
         arm_config = copy.deepcopy(config)
-        method = "plain" if arm == "native" else "spectral_learned"
+        method = "plain" if arm in ("native", "temperature") else "spectral_learned"
         arm_config.update({"methods": [method], "output_dir": str(root / "arms" / arm)})
-        if arm == "native":
+        if arm == "temperature":
+            arm_config["generation"]["training_decoder_overrides"] = dict(temperature=1., top_p=.95, top_k=0)
+        if arm in ("native", "temperature"):
             del arm_config["calibration"]["gain_learning"]
         else:
             arm_config["calibration"]["gain_learning"]["parameterization"] = (
-                "spectral" if arm == "vector" else "per_module_scalar")
+                "spectral" if arm in ("vector", "random") else "per_module_scalar")
+            if arm == "random":
+                arm_config["calibration"]["gain_learning"].update(basis_mode="random", basis_seed=mechanism_seed)
+            if arm in ("key", "value"):
+                arm_config["calibration"]["scalar_projection"] = {"key":"k_proj","value":"v_proj"}[arm]
         arms[arm] = {"method": method, "config": arm_config,
                      "config_sha256": stable_hash(arm_config)}
     payload = {
@@ -191,6 +211,9 @@ def prepare_plan(parent_checkpoint, output_root, *, parent_round=9,
         "cost_policy": "Reuse a verified completed common-base evaluation when available; each arm has its own SFT and native evaluation",
         "matched_kl": "Separate explicit matched-plan; the basic three arms share only the KL ceiling",
     }
+    if small:
+        payload["study"] = "qwen25-coder-1.5b-instruct-fresh-r0-c32-v1"
+        payload["matched_kl"] = "Optional vector vs joint scalar only. Temperature is a fixed control."
     plan = {**payload, "plan_id": stable_hash(payload)}
     path = root / "fork_plan.json"
     if path.exists():
@@ -323,6 +346,15 @@ def _calibration_record(plan, spec):
     if provenance.get("core_settings", {}).get("parameterization", "spectral") != wanted:
         raise ValueError("Learned parameterization does not match its bound arm")
     fingerprints = provenance.get("operator_sha256")
+    if plan.get("study"):
+        cal = spec["config"]["calibration"]
+        projections = [cal["scalar_projection"]] if "scalar_projection" in cal else ["k_proj","v_proj"]
+        targets = {f"model.layers.{i}.self_attn.{p}" for i in (14,27) for p in projections}
+        if set(fingerprints or {}) != targets:
+            raise ValueError("Unexpected deployed K/V targets")
+        for key in ("basis_mode","basis_seed"):
+            if key in cal["gain_learning"] and provenance["core_settings"].get(key) != cal["gain_learning"][key]:
+                raise ValueError("Unexpected gain basis")
     if (not isinstance(fingerprints, dict) or not fingerprints
             or any(not isinstance(value, str) or len(value) != 64 for value in fingerprints.values())):
         raise ValueError("Learned operator value fingerprints are missing")
@@ -350,8 +382,8 @@ def _arm_status(plan, arm, spec):
     if (directory / "train.jsonl").is_file():
         result["training_rng_sha256"] = _seed_signature(directory / "train.jsonl", plan, split="train", samples=16)
     if (directory / "evaluation.jsonl").is_file():
-        result["evaluation_rng_sha256"] = _seed_signature(directory / "evaluation.jsonl", plan, split="eval", samples=64)
-    if arm != "native":
+        result["evaluation_rng_sha256"] = _seed_signature(directory / "evaluation.jsonl", plan, split="eval", samples=spec["config"]["generation"]["eval_samples"])
+    if spec["method"] != "plain":
         result["calibration"] = _calibration_record(plan, spec)
         if result["calibration"]:
             result["status"] = "calibrated"
@@ -362,7 +394,7 @@ def _arm_status(plan, arm, spec):
                     "evaluation.metrics.json", "evaluation.verified.jsonl"}
         if not required.issubset(complete["files"]) or complete.get("status") != "completed":
             raise ValueError(f"Incomplete round receipt: {marker}")
-        if "base_model_identity" not in result or (arm != "native" and not result.get("calibration")):
+        if "base_model_identity" not in result or (spec["method"] != "plain" and not result.get("calibration")):
             raise ValueError(f"Completed round lacks its parent/calibration receipts: {marker}")
         if arm == "matched" and not (result["calibration"].get("kl_matching") or {}).get("matched"):
             raise ValueError("A matched-KL round must have a successful actual matching receipt")
@@ -422,11 +454,13 @@ def execute_arms(output_root, *, arm=None, all_arms=False, execute=False,
     """Run exactly one selected arm, or the explicit finite native/vector/scalar list."""
     if not execute:
         raise ValueError("Model execution requires the explicit --execute flag")
-    if (arm is None) == (not all_arms) or (arm is not None and arm not in ARMS + ("matched",)):
-        raise ValueError("Select exactly one --arm or --all (three serial arms)")
+    if (arm is None) == (not all_arms) or (arm is not None and arm not in MECHANISM + ("matched",)):
+        raise ValueError("Select exactly one --arm or --all (all planned arms)")
     root = _path(output_root)
     plan = _validate_plan(root)
-    chosen = ARMS if all_arms else (arm,)
+    chosen = ((MECHANISM if plan.get("study") else ARMS) if all_arms else (arm,))
+    if any(x != "matched" and x not in plan["arms"] for x in chosen):
+        raise ValueError("Arm is not included in this study")
     with _run_lock(root):
         for name in chosen:
             before = study_status(root)
@@ -521,13 +555,15 @@ def _validate_matched_plan(root, plan):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
-    prepare = commands.add_parser("plan", help="CPU-only: pin inputs and write three one-round configs")
+    prepare = commands.add_parser("plan", help="CPU-only: pin inputs and write one-round configs")
     prepare.add_argument("--parent-checkpoint", required=True)
     prepare.add_argument("--parent-round", type=int, required=True,
                          help="Actual saved native parent round; e.g. 10 for a new R10-to-R11 fork")
     prepare.add_argument("--output-root", required=True)
     prepare.add_argument("--protocol", default=str(DEFAULT_PROTOCOL))
     prepare.add_argument("--data-root")
+    prepare.add_argument("--mechanism-seed", type=int, choices=(43,44,45),
+                         help="Fresh 1.5B R0, seven arms, C32. Omit for original 7B protocol.")
     prepare.add_argument("--reuse-plan", action="store_true")
     status = commands.add_parser("status", help="CPU-only: check saved receipts, RNG and calibration inputs")
     status.add_argument("--output-root", required=True)
@@ -536,14 +572,14 @@ def main(argv=None):
     run = commands.add_parser("run", help="Explicit model execution through the existing pipeline")
     run.add_argument("--output-root", required=True)
     select = run.add_mutually_exclusive_group(required=True)
-    select.add_argument("--arm", choices=ARMS + ("matched",))
+    select.add_argument("--arm", choices=MECHANISM + ("matched",))
     select.add_argument("--all", dest="all_arms", action="store_true")
     run.add_argument("--resume", action="store_true")
     run.add_argument("--execute", action="store_true")
     args = parser.parse_args(argv)
     if args.command == "plan":
         result = prepare_plan(args.parent_checkpoint, args.output_root, parent_round=args.parent_round,
-                              protocol_path=args.protocol, data_root=args.data_root, reuse=args.reuse_plan)
+                              protocol_path=args.protocol, data_root=args.data_root, reuse=args.reuse_plan, mechanism_seed=args.mechanism_seed)
     elif args.command == "status":
         result = study_status(args.output_root)
     elif args.command == "matched-plan":

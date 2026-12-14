@@ -1,0 +1,638 @@
+{
+  "collision_definition": "P(same class in two correct draws without replacement), fixed tasks with at least two successes in both arms in every round. R1_R10 averages rounds.",
+  "description": "Per task, adjacent rounds. Columns shared, newly_observed, not_reobserved, net, retention. Summary = Learned minus Plain, mean over nine transitions, pointwise paired task CI95. Retention summary restricted to nonempty source pools across all nine paired transitions.",
+  "summary": {
+    "AST": {
+      "shared": [
+        0.1371111,
+        0.0522167,
+        0.2226667
+      ],
+      "newly_observed": [
+        1.2568889,
+        1.0364444,
+        1.4891167
+      ],
+      "not_reobserved": [
+        1.1248889,
+        0.9471111,
+        1.3066778
+      ],
+      "net": [
+        0.132,
+        0.0608833,
+        0.2053333
+      ],
+      "retention": [
+        -0.0482776,
+        -0.0567327,
+        -0.0397892
+      ],
+      "retention_complete_tasks": 373,
+      "collision_fixed_tasks": 366,
+      "collision_R1_R10": [
+        -0.0310498,
+        -0.0385788,
+        -0.0238296
+      ],
+      "collision_R10": [
+        -0.0049387,
+        -0.0255432,
+        0.0152123
+      ]
+    },
+    "CFG": {
+      "shared": [
+        0.202,
+        0.1564389,
+        0.2502222
+      ],
+      "newly_observed": [
+        0.1746667,
+        0.1304389,
+        0.2193333
+      ],
+      "not_reobserved": [
+        0.1464444,
+        0.1082222,
+        0.1853333
+      ],
+      "net": [
+        0.0282222,
+        0.0071111,
+        0.0497778
+      ],
+      "retention": [
+        -0.0146117,
+        -0.0222239,
+        -0.0070979
+      ],
+      "retention_complete_tasks": 373,
+      "collision_fixed_tasks": 366,
+      "collision_R1_R10": [
+        -0.0249544,
+        -0.0318179,
+        -0.0183456
+      ],
+      "collision_R10": [
+        -0.0281017,
+        -0.048414,
+        -0.0085674
+      ]
+    },
+    "Exact": {
+      "shared": [
+        -0.1455556,
+        -0.2640056,
+        -0.0264333
+      ],
+      "newly_observed": [
+        1.8757778,
+        1.4797611,
+        2.2706833
+      ],
+      "not_reobserved": [
+        1.7357778,
+        1.4044333,
+        2.0684556
+      ],
+      "net": [
+        0.14,
+        0.0404444,
+        0.2366667
+      ],
+      "retention": [
+        -0.0564332,
+        -0.0648724,
+        -0.0478454
+      ],
+      "retention_complete_tasks": 373,
+      "collision_fixed_tasks": 366,
+      "collision_R1_R10": [
+        -0.0349839,
+        -0.0430647,
+        -0.0272523
+      ],
+      "collision_R10": [
+        -0.0153372,
+        -0.0329174,
+        0.0022017
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "round_to": 2,
+      "metric": "AST",
+      "retention_tasks": 392,
+      "plain": [
+        3.886,
+        6.136,
+        6.674,
+        -0.538,
+        0.4833031
+      ],
+      "learned": [
+        3.91,
+        6.69,
+        6.826,
+        -0.136,
+        0.4846942
+      ]
+    },
+    {
+      "round_to": 2,
+      "metric": "CFG",
+      "retention_tasks": 392,
+      "plain": [
+        2.214,
+        0.874,
+        0.928,
+        -0.054,
+        0.8067931
+      ],
+      "learned": [
+        2.346,
+        0.95,
+        0.986,
+        -0.036,
+        0.8063496
+      ]
+    },
+    {
+      "round_to": 2,
+      "metric": "Exact",
+      "retention_tasks": 392,
+      "plain": [
+        3.268,
+        13.504,
+        14.352,
+        -0.848,
+        0.2977552
+      ],
+      "learned": [
+        3.216,
+        14.5,
+        14.712,
+        -0.212,
+        0.2960138
+      ]
+    },
+    {
+      "round_to": 3,
+      "metric": "AST",
+      "retention_tasks": 399,
+      "plain": [
+        3.78,
+        5.524,
+        6.242,
+        -0.718,
+        0.5027251
+      ],
+      "learned": [
+        3.886,
+        6.542,
+        6.714,
+        -0.172,
+        0.4898834
+      ]
+    },
+    {
+      "round_to": 3,
+      "metric": "CFG",
+      "retention_tasks": 399,
+      "plain": [
+        2.094,
+        0.774,
+        0.994,
+        -0.22,
+        0.7837424
+      ],
+      "learned": [
+        2.272,
+        1.006,
+        1.024,
+        -0.018,
+        0.7966443
+      ]
+    },
+    {
+      "round_to": 3,
+      "metric": "Exact",
+      "retention_tasks": 399,
+      "plain": [
+        3.352,
+        13.114,
+        13.42,
+        -0.306,
+        0.3303322
+      ],
+      "learned": [
+        3.24,
+        14.984,
+        14.476,
+        0.508,
+        0.3004473
+      ]
+    },
+    {
+      "round_to": 4,
+      "metric": "AST",
+      "retention_tasks": 393,
+      "plain": [
+        3.67,
+        4.942,
+        5.634,
+        -0.692,
+        0.534391
+      ],
+      "learned": [
+        3.792,
+        6.404,
+        6.636,
+        -0.232,
+        0.4944068
+      ]
+    },
+    {
+      "round_to": 4,
+      "metric": "CFG",
+      "retention_tasks": 393,
+      "plain": [
+        2.02,
+        0.76,
+        0.848,
+        -0.088,
+        0.8139606
+      ],
+      "learned": [
+        2.212,
+        0.936,
+        1.066,
+        -0.13,
+        0.7896365
+      ]
+    },
+    {
+      "round_to": 4,
+      "metric": "Exact",
+      "retention_tasks": 393,
+      "plain": [
+        3.422,
+        13.106,
+        13.044,
+        0.062,
+        0.3371496
+      ],
+      "learned": [
+        3.348,
+        15.236,
+        14.876,
+        0.36,
+        0.3008217
+      ]
+    },
+    {
+      "round_to": 5,
+      "metric": "AST",
+      "retention_tasks": 394,
+      "plain": [
+        3.674,
+        5.212,
+        4.938,
+        0.274,
+        0.570977
+      ],
+      "learned": [
+        3.994,
+        6.886,
+        6.202,
+        0.684,
+        0.5321963
+      ]
+    },
+    {
+      "round_to": 5,
+      "metric": "CFG",
+      "retention_tasks": 394,
+      "plain": [
+        2.0,
+        0.768,
+        0.78,
+        -0.012,
+        0.8269343
+      ],
+      "learned": [
+        2.236,
+        0.924,
+        0.912,
+        0.012,
+        0.825268
+      ]
+    },
+    {
+      "round_to": 5,
+      "metric": "Exact",
+      "retention_tasks": 394,
+      "plain": [
+        3.564,
+        13.456,
+        12.964,
+        0.492,
+        0.3569216
+      ],
+      "learned": [
+        3.478,
+        16.636,
+        15.106,
+        1.53,
+        0.3006698
+      ]
+    },
+    {
+      "round_to": 6,
+      "metric": "AST",
+      "retention_tasks": 400,
+      "plain": [
+        3.704,
+        5.734,
+        5.182,
+        0.552,
+        0.5595268
+      ],
+      "learned": [
+        3.974,
+        7.092,
+        6.906,
+        0.186,
+        0.4956568
+      ]
+    },
+    {
+      "round_to": 6,
+      "metric": "CFG",
+      "retention_tasks": 400,
+      "plain": [
+        2.002,
+        0.796,
+        0.766,
+        0.03,
+        0.8203935
+      ],
+      "learned": [
+        2.238,
+        0.912,
+        0.922,
+        -0.01,
+        0.8157874
+      ]
+    },
+    {
+      "round_to": 6,
+      "metric": "Exact",
+      "retention_tasks": 400,
+      "plain": [
+        3.536,
+        14.456,
+        13.484,
+        0.972,
+        0.3519507
+      ],
+      "learned": [
+        3.618,
+        16.374,
+        16.496,
+        -0.122,
+        0.2731219
+      ]
+    },
+    {
+      "round_to": 7,
+      "metric": "AST",
+      "retention_tasks": 406,
+      "plain": [
+        3.718,
+        6.414,
+        5.72,
+        0.694,
+        0.543256
+      ],
+      "learned": [
+        4.002,
+        7.598,
+        7.064,
+        0.534,
+        0.476253
+      ]
+    },
+    {
+      "round_to": 7,
+      "metric": "CFG",
+      "retention_tasks": 406,
+      "plain": [
+        1.984,
+        0.754,
+        0.814,
+        -0.06,
+        0.825927
+      ],
+      "learned": [
+        2.222,
+        0.928,
+        0.928,
+        0.0,
+        0.8039275
+      ]
+    },
+    {
+      "round_to": 7,
+      "metric": "Exact",
+      "retention_tasks": 406,
+      "plain": [
+        3.586,
+        14.87,
+        14.406,
+        0.464,
+        0.3389819
+      ],
+      "learned": [
+        3.55,
+        16.346,
+        16.442,
+        -0.096,
+        0.2625285
+      ]
+    },
+    {
+      "round_to": 8,
+      "metric": "AST",
+      "retention_tasks": 404,
+      "plain": [
+        3.842,
+        6.814,
+        6.29,
+        0.524,
+        0.5234128
+      ],
+      "learned": [
+        4.05,
+        7.738,
+        7.55,
+        0.188,
+        0.4602712
+      ]
+    },
+    {
+      "round_to": 8,
+      "metric": "CFG",
+      "retention_tasks": 404,
+      "plain": [
+        1.99,
+        0.722,
+        0.748,
+        -0.026,
+        0.8247549
+      ],
+      "learned": [
+        2.21,
+        0.886,
+        0.94,
+        -0.054,
+        0.7992266
+      ]
+    },
+    {
+      "round_to": 8,
+      "metric": "Exact",
+      "retention_tasks": 404,
+      "plain": [
+        3.546,
+        15.092,
+        14.91,
+        0.182,
+        0.3281669
+      ],
+      "learned": [
+        3.338,
+        16.498,
+        16.558,
+        -0.06,
+        0.2550851
+      ]
+    },
+    {
+      "round_to": 9,
+      "metric": "AST",
+      "retention_tasks": 407,
+      "plain": [
+        3.95,
+        7.292,
+        6.706,
+        0.586,
+        0.4929411
+      ],
+      "learned": [
+        3.96,
+        8.956,
+        7.828,
+        1.128,
+        0.4541042
+      ]
+    },
+    {
+      "round_to": 9,
+      "metric": "CFG",
+      "retention_tasks": 407,
+      "plain": [
+        2.01,
+        0.73,
+        0.702,
+        0.028,
+        0.8300143
+      ],
+      "learned": [
+        2.182,
+        0.978,
+        0.914,
+        0.064,
+        0.806134
+      ]
+    },
+    {
+      "round_to": 9,
+      "metric": "Exact",
+      "retention_tasks": 407,
+      "plain": [
+        3.492,
+        15.662,
+        15.146,
+        0.516,
+        0.3019873
+      ],
+      "learned": [
+        3.102,
+        17.566,
+        16.734,
+        0.832,
+        0.2432473
+      ]
+    },
+    {
+      "round_to": 10,
+      "metric": "AST",
+      "retention_tasks": 398,
+      "plain": [
+        4.106,
+        7.248,
+        7.136,
+        0.112,
+        0.4805956
+      ],
+      "learned": [
+        3.996,
+        8.722,
+        8.92,
+        -0.198,
+        0.4093092
+      ]
+    },
+    {
+      "round_to": 10,
+      "metric": "CFG",
+      "retention_tasks": 398,
+      "plain": [
+        1.926,
+        0.728,
+        0.814,
+        -0.086,
+        0.813863
+      ],
+      "learned": [
+        2.14,
+        0.958,
+        1.02,
+        -0.062,
+        0.7915843
+      ]
+    },
+    {
+      "round_to": 10,
+      "metric": "Exact",
+      "retention_tasks": 398,
+      "plain": [
+        3.474,
+        15.506,
+        15.68,
+        -0.174,
+        0.28158
+      ],
+      "learned": [
+        3.04,
+        17.508,
+        17.628,
+        -0.12,
+        0.2296386
+      ]
+    }
+  ]
+}

@@ -1,5 +1,15 @@
 # SPECTRUM
 
+## Fresh R0 mechanism study — 14 December 2026
+
+[Protocol, cost and run commands](docs/KV_MECHANISM_R0_ZH.md) ·
+[Observed historical transitions](rounds/20261214-kv-mechanism/transitions.json)
+
+Historical student checkpoints are unavailable. Reuse the saved metrics and
+start new one-step comparisons from the pinned 1.5B Instruct base. Use the
+two-arm pilot before the six-arm core. Prior 7B instructions apply only with
+an actual parent. No new GPU result is claimed.
+
 ## KV-RSD targeted controls and CPU audits — 12 December 2026
 
 [**Chinese commands and experiment settings**](docs/KV_RSD_TARGETED_CONTROLS_ZH.md)
